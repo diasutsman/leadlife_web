@@ -4,7 +4,18 @@
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<title>Sinkronisasi Data Report · Connect Collaborate</title>
+		<script src="https://cdn.tailwindcss.com"></script>
 		<link rel="stylesheet" href="assets/css/base.css" />
+		<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+		<script
+			defer
+			src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"
+		></script>
+		<style>
+			[x-cloak] {
+				display: none !important;
+			}
+		</style>
 	</head>
 	<body>
 		<div class="desktop-only">
@@ -258,8 +269,7 @@
 								left: 32px;
 							"
 						>
-							Sinkronisasi 
-Data Report
+							Sinkronisasi Data Report
 						</h1>
 					</div>
 					<div class="mobile-tabs-shell">
@@ -314,12 +324,99 @@ Data Report
 				</section>
 
 				<main class="mobile-body" style="padding-bottom: 140px">
-					<article class="mobile-card" style="margin-bottom: 18px">
-						<label
-							class="select-chip"
-							style="width: 100%; justify-content: space-between"
-							>Sept 02 - Sept 30 <span>▾</span></label
+					<div
+						x-data="dateRangePicker()"
+						class="w-full mb-6"
+						x-cloak
+					>
+						<button
+							type="button"
+							@click="toggle()"
+							class="w-full flex items-center gap-3 rounded-full border border-gray-300 bg-white px-4 py-3 shadow-sm transition focus:outline-none focus:ring-2 focus:ring-red-600"
 						>
+							<span
+								class="flex h-9 w-9 items-center justify-center rounded-full bg-gray-900 text-white"
+							>
+								<svg
+									width="20"
+									height="20"
+									viewBox="0 0 24 24"
+									fill="none"
+									xmlns="http://www.w3.org/2000/svg"
+								>
+									<path
+										d="M19 4H18V3C18 2.44772 17.5523 2 17 2C16.4477 2 16 2.44772 16 3V4H8V3C8 2.44772 7.55228 2 7 2C6.44772 2 6 2.44772 6 3V4H5C3.34315 4 2 5.34315 2 7V19C2 20.6569 3.34315 22 5 22H19C20.6569 22 22 20.6569 22 19V7C22 5.34315 20.6569 4 19 4ZM20 19C20 19.5523 19.5523 20 19 20H5C4.44772 20 4 19.5523 4 19V10H20V19ZM20 8H4V7C4 6.44772 4.44772 6 5 6H19C19.5523 6 20 6.44772 20 7V8Z"
+										fill="currentColor"
+									/>
+								</svg>
+							</span>
+							<span
+								class="flex-1 text-center text-base font-semibold text-gray-800"
+								x-text="displayRange"
+							></span>
+							<span class="text-gray-700">
+								<svg
+									width="20"
+									height="20"
+									viewBox="0 0 24 24"
+									fill="none"
+									xmlns="http://www.w3.org/2000/svg"
+									:class="{ 'rotate-180': open }"
+									class="transition-transform duration-200"
+								>
+									<path
+										d="M6 9L12 15L18 9"
+										stroke="currentColor"
+										stroke-width="2"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+									/>
+								</svg>
+							</span>
+						</button>
+						<div
+							x-show="open"
+							@click.outside="open = false"
+							class="mt-2 rounded-2xl border border-gray-200 bg-white p-4 shadow-lg"
+						>
+							<div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+								<label class="flex flex-col text-sm font-semibold text-gray-600">
+									Start Date
+									<input
+										type="date"
+										x-model="draftStart"
+										class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-gray-800 focus:border-red-600 focus:outline-none focus:ring-1 focus:ring-red-600"
+									/>
+								</label>
+								<label class="flex flex-col text-sm font-semibold text-gray-600">
+									End Date
+									<input
+										type="date"
+										x-model="draftEnd"
+										class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-gray-800 focus:border-red-600 focus:outline-none focus:ring-1 focus:ring-red-600"
+									/>
+								</label>
+							</div>
+							<div class="mt-4 flex justify-end gap-3">
+								<button
+									type="button"
+									class="rounded-full px-4 py-2 text-sm font-semibold text-gray-600 hover:text-gray-900"
+									@click="reset()"
+								>
+									Reset
+								</button>
+								<button
+									type="button"
+									class="rounded-full bg-red-700 px-4 py-2 text-sm font-semibold text-white hover:bg-red-800"
+									@click="apply()"
+								>
+									Apply
+								</button>
+							</div>
+						</div>
+					</div>
+
+					<!-- <article class="mobile-card" style="margin-bottom: 18px">
 						<div
 							style="
 								margin-top: 18px;
@@ -392,9 +489,9 @@ Data Report
 								</div>
 							</article>
 						</div>
-					</article>
+					</article> -->
 
-					<div class="unit-list" style="gap: 12px">
+					<div class="mt-4 unit-list" style="gap: 12px">
 						<article class="mobile-card" style="padding: 18px">
 							<div
 								style="
@@ -633,6 +730,50 @@ Data Report
 			</div>
 		</div>
 
+		<script>
+			document.addEventListener("alpine:init", () => {
+				Alpine.data("dateRangePicker", () => ({
+					defaultStart: "2023-09-02",
+					defaultEnd: "2023-09-30",
+					start: "2023-09-02",
+					end: "2023-09-30",
+					draftStart: "2023-09-02",
+					draftEnd: "2023-09-30",
+					open: false,
+					get displayRange() {
+						return `${this.format(this.start)} - ${this.format(this.end)}`;
+					},
+					format(value) {
+						if (!value) return "--";
+						const date = new Date(value);
+						if (Number.isNaN(date.getTime())) return value;
+						return date.toLocaleString("en-US", {
+							month: "short",
+							day: "2-digit",
+						});
+					},
+					toggle() {
+						this.open = !this.open;
+						if (this.open) {
+							this.draftStart = this.start;
+							this.draftEnd = this.end;
+						}
+					},
+					reset() {
+						this.start = this.defaultStart;
+						this.end = this.defaultEnd;
+						this.draftStart = this.start;
+						this.draftEnd = this.end;
+						this.open = false;
+					},
+					apply() {
+						this.start = this.draftStart;
+						this.end = this.draftEnd;
+						this.open = false;
+					},
+				}));
+			});
+		</script>
 		<script src="assets/js/main.js"></script>
 		<script>
 			const tbody = document.querySelector("#report-table tbody");
