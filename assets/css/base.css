@@ -577,7 +577,7 @@ tbody tr:last-child td {
 
 .mobile-tabs {
 	/* overflow: hidden; */
-    width: max-content;
+	width: max-content;
 	margin: 0 32px;
 	background: #e8e8e8;
 	border-radius: 999px;
@@ -636,6 +636,10 @@ tbody tr:last-child td {
 .bottom-item {
 	text-align: center;
 	font-size: 12px;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	align-items: center;
 	color: var(--gray-600);
 }
 
@@ -647,8 +651,8 @@ tbody tr:last-child td {
 	width: 72px;
 	height: 72px;
 	border-radius: 999px;
-	border: 6px solid var(--red-200, #fde7e7);
-	background: var(--red-800);
+	border: 6px solid var(--red-800) ;
+	background: var(--white);
 	color: var(--white);
 	display: grid;
 	place-items: center;
