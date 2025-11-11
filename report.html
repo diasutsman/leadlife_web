@@ -324,11 +324,7 @@
 				</section>
 
 				<main class="mobile-body" style="padding-bottom: 140px">
-					<div
-						x-data="dateRangePicker()"
-						class="w-full mb-6"
-						x-cloak
-					>
+					<div x-data="dateRangePicker()" class="w-full mb-6" x-cloak>
 						<button
 							type="button"
 							@click="toggle()"
@@ -380,7 +376,9 @@
 							class="mt-2 rounded-2xl border border-gray-200 bg-white p-4 shadow-lg"
 						>
 							<div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-								<label class="flex flex-col text-sm font-semibold text-gray-600">
+								<label
+									class="flex flex-col text-sm font-semibold text-gray-600"
+								>
 									Start Date
 									<input
 										type="date"
@@ -388,7 +386,9 @@
 										class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-gray-800 focus:border-red-600 focus:outline-none focus:ring-1 focus:ring-red-600"
 									/>
 								</label>
-								<label class="flex flex-col text-sm font-semibold text-gray-600">
+								<label
+									class="flex flex-col text-sm font-semibold text-gray-600"
+								>
 									End Date
 									<input
 										type="date"
@@ -491,154 +491,107 @@
 						</div>
 					</article> -->
 
-					<div class="mt-4 unit-list" style="gap: 12px">
-						<article class="mobile-card" style="padding: 18px">
-							<div
-								style="
-									display: flex;
-									justify-content: space-between;
-									align-items: center;
-								"
-							>
-								<span class="unit-card__tag">ASSEMBLE</span>
-								<button
-									class="icon-button"
-									style="width: 34px; height: 34px; box-shadow: none"
+					<div
+						class="mt-4 unit-list"
+						style="gap: 12px"
+						x-data="{ items: Array.from({ length: 75 }, (_, i) => i + 1) }"
+					>
+						<template x-for="n in items" :key="n">
+							<div class="flex flex-col gap-3" x-data="{showDetails: false}">
+								<div class="flex justify-between items-center">
+									<article class="mobile-card" style="padding: 18px">
+										<div
+											style="
+												display: flex;
+												justify-content: space-between;
+												align-items: center;
+											"
+										>
+											<span class="unit-card__tag">ASSEMBLE</span>
+										</div>
+										<div class="flex gap-2 justify-between">
+											<div>
+												<span class="tag-label">Unit Name</span>
+												<p class="value" style="margin: 4px 0 0">
+													SHERLY MARISKA
+												</p>
+											</div>
+											<div>
+												<span class="tag-label">Unit Core</span>
+												<p class="value" style="margin: 4px 0 0">02364513</p>
+											</div>
+											<div>
+												<span class="tag-label">Unit Type</span>
+												<p class="value" style="margin: 4px 0 0">AA</p>
+											</div>
+										</div>
+									</article>
+									<button
+										type="button"
+										@click="showDetails = !showDetails"
+										class="flex h-14 w-14 items-center justify-center rounded-full border-4 border-white bg-black text-white shadow-xl transition hover:scale-105 focus:outline-none focus:ring-2 focus:ring-red-700"
+										:class="{ 'bg-red-700': showDetails, 'bg-black': !showDetails }"
+									>
+										<svg
+											width="18"
+											height="18"
+											viewBox="0 0 24 24"
+											fill="none"
+											xmlns="http://www.w3.org/2000/svg"
+											:class="{ 'rotate-180': showDetails }"
+											class="transition-transform duration-200"
+										>
+											<path
+												d="M6 10L12 16L18 10"
+												stroke="currentColor"
+												stroke-width="2"
+												stroke-linecap="round"
+												stroke-linejoin="round"
+											/>
+										</svg>
+									</button>
+								</div>
+								<article
+									class="mobile-card overflow-hidden"
+									style="padding: 18px"
+									x-show="showDetails"
+									x-transition:enter="transition ease-out duration-300"
+									x-transition:enter-start="opacity-0 translate-y-6"
+									x-transition:enter-end="opacity-100 translate-y-0"
+									x-transition:leave="transition ease-in duration-200"
+									x-transition:leave-start="opacity-100 translate-y-0"
+									x-transition:leave-end="opacity-0 -translate-y-3"
 								>
-									⌄
-								</button>
+									<p class="text-xs font-bold">TOTAL + PRU WORKS</p>
+									<div class="flex flex-wrap gap-4 justify-between">
+										<div class="flex items-center">
+											<span class="unit-card__tag">MTD</span>
+										</div>
+										<div>
+											<span class="tag-label">Weighted Case</span>
+											<p class="value" style="margin: 4px 0 0">3</p>
+										</div>
+										<div>
+											<span class="tag-label">Weighted APE</span>
+											<p class="value" style="margin: 4px 0 0">91,421,649</p>
+										</div>
+									</div>
+									<div class="mt-6 flex flex-wrap gap-4 justify-between">
+										<div class="flex items-center">
+											<span class="unit-card__tag">YTD</span>
+										</div>
+										<div>
+											<span class="tag-label">Weighted Case</span>
+											<p class="value" style="margin: 4px 0 0">3</p>
+										</div>
+										<div>
+											<span class="tag-label">Weighted APE</span>
+											<p class="value" style="margin: 4px 0 0">91,421,649</p>
+										</div>
+									</div>
+								</article>
 							</div>
-							<div
-								style="
-									display: grid;
-									grid-template-columns: repeat(2, minmax(0, 1fr));
-									gap: 12px;
-									margin-top: 12px;
-								"
-							>
-								<div>
-									<span class="tag-label">Unit Name</span>
-									<p class="value" style="margin: 4px 0 0">SHERLY MARISKA</p>
-								</div>
-								<div>
-									<span class="tag-label">Unit Core</span>
-									<p class="value" style="margin: 4px 0 0">02364513</p>
-								</div>
-								<div>
-									<span class="tag-label">Unit Type</span>
-									<p class="value" style="margin: 4px 0 0">AA</p>
-								</div>
-								<div>
-									<span class="tag-label">Weighted Case</span>
-									<p class="value" style="margin: 4px 0 0">3</p>
-								</div>
-							</div>
-							<div
-								class="status-pill"
-								style="margin-top: 10px; text-align: left"
-							>
-								<span>Weighted APE</span>
-								<strong>91,421,649</strong>
-							</div>
-						</article>
-						<article class="mobile-card" style="padding: 18px">
-							<div
-								style="
-									display: flex;
-									justify-content: space-between;
-									align-items: center;
-								"
-							>
-								<span class="unit-card__tag">ASSEMBLE</span>
-								<button
-									class="icon-button"
-									style="width: 34px; height: 34px; box-shadow: none"
-								>
-									⌄
-								</button>
-							</div>
-							<div
-								style="
-									display: grid;
-									grid-template-columns: repeat(2, minmax(0, 1fr));
-									gap: 12px;
-									margin-top: 12px;
-								"
-							>
-								<div>
-									<span class="tag-label">Unit Name</span>
-									<p class="value" style="margin: 4px 0 0">SHERLY MARISKA</p>
-								</div>
-								<div>
-									<span class="tag-label">Unit Core</span>
-									<p class="value" style="margin: 4px 0 0">02364513</p>
-								</div>
-								<div>
-									<span class="tag-label">Unit Type</span>
-									<p class="value" style="margin: 4px 0 0">AA</p>
-								</div>
-								<div>
-									<span class="tag-label">Weighted Case</span>
-									<p class="value" style="margin: 4px 0 0">3</p>
-								</div>
-							</div>
-							<div
-								class="status-pill"
-								style="margin-top: 10px; text-align: left"
-							>
-								<span>Weighted APE</span>
-								<strong>91,421,649</strong>
-							</div>
-						</article>
-						<article class="mobile-card" style="padding: 18px">
-							<div
-								style="
-									display: flex;
-									justify-content: space-between;
-									align-items: center;
-								"
-							>
-								<span class="unit-card__tag">ASSEMBLE</span>
-								<button
-									class="icon-button"
-									style="width: 34px; height: 34px; box-shadow: none"
-								>
-									⌄
-								</button>
-							</div>
-							<div
-								style="
-									display: grid;
-									grid-template-columns: repeat(2, minmax(0, 1fr));
-									gap: 12px;
-									margin-top: 12px;
-								"
-							>
-								<div>
-									<span class="tag-label">Unit Name</span>
-									<p class="value" style="margin: 4px 0 0">SHERLY MARISKA</p>
-								</div>
-								<div>
-									<span class="tag-label">Unit Core</span>
-									<p class="value" style="margin: 4px 0 0">02364513</p>
-								</div>
-								<div>
-									<span class="tag-label">Unit Type</span>
-									<p class="value" style="margin: 4px 0 0">AA</p>
-								</div>
-								<div>
-									<span class="tag-label">Weighted Case</span>
-									<p class="value" style="margin: 4px 0 0">3</p>
-								</div>
-							</div>
-							<div
-								class="status-pill"
-								style="margin-top: 10px; text-align: left"
-							>
-								<span>Weighted APE</span>
-								<strong>91,421,649</strong>
-							</div>
-						</article>
+						</template>
 					</div>
 				</main>
 
