@@ -1,300 +1,481 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dashboard · Connect Collaborate</title>
-  <link rel="stylesheet" href="assets/css/base.css">
-</head>
-<body>
-  <div class="desktop-only">
-    <div class="page-shell">
-      <aside class="sidebar">
-        <div class="sidebar__brand">
-          <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=160&q=60" alt="Logo">
-          <h1>CONNECT<br>COLLABORATE</h1>
-        </div>
-        <nav>
-          <a class="nav-link active" href="dashboard.html">Dashboard</a>
-          <a class="nav-link" href="report.html">Sinkronisasi Data Report</a>
-          <a class="nav-link" href="login.html">Logout</a>
-        </nav>
-      </aside>
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Dashboard · Connect Collaborate</title>
+		<link rel="stylesheet" href="assets/css/base.css" />
+		<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+	</head>
+	<body>
+		<div class="desktop-only">
+			<div class="page-shell">
+				<aside class="sidebar">
+					<div class="sidebar__brand">
+						<img
+							src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=160&q=60"
+							alt="Logo"
+						/>
+						<h1>CONNECT<br />COLLABORATE</h1>
+					</div>
+					<nav>
+						<a class="nav-link active" href="dashboard.html">Dashboard</a>
+						<a class="nav-link" href="report.html">Sinkronisasi Data Report</a>
+						<a class="nav-link" href="login.html">Logout</a>
+					</nav>
+				</aside>
 
-      <main class="main-area">
-        <header class="top-bar">
-          <div>
-            <button class="icon-button" aria-label="Menu">
-              &#9776;
-            </button>
-            <h1 style="margin:12px 0 0; font-size:28px; color:var(--gray-800);">Dashboard</h1>
-          </div>
-          <div class="top-bar__actions">
-            <button class="icon-button" aria-label="Search">🔍</button>
-            <button class="icon-button" aria-label="Notifications">🔔</button>
-            <button class="icon-button" aria-label="Profile">👤</button>
-          </div>
-        </header>
+				<main class="main-area">
+					<header class="top-bar">
+						<div>
+							<button class="icon-button" aria-label="Menu">&#9776;</button>
+							<h1
+								style="
+									margin: 12px 0 0;
+									font-size: 28px;
+									color: var(--gray-800);
+								"
+							>
+								Dashboard
+							</h1>
+						</div>
+						<div class="top-bar__actions">
+							<button class="icon-button" aria-label="Search">🔍</button>
+							<button class="icon-button" aria-label="Notifications">🔔</button>
+							<button class="icon-button" aria-label="Profile">👤</button>
+						</div>
+					</header>
 
-        <div class="search-filter">
-          <label class="input-chip" style="gap:8px;">
-            🔎
-            <input type="text" placeholder="Search by keyword" data-list-filter=".unit-list[data-view='desktop']" style="border:none;outline:none;font:inherit;width:100%;">
-          </label>
-          <button class="select-chip" style="border:none;cursor:pointer;">
-            Filter
-            <span>▾</span>
-          </button>
-        </div>
+					<div class="search-filter">
+						<label class="input-chip" style="gap: 8px">
+							🔎
+							<input
+								type="text"
+								placeholder="Search by keyword"
+								data-list-filter=".unit-list[data-view='desktop']"
+								style="border: none; outline: none; font: inherit; width: 100%"
+							/>
+						</label>
+						<button class="select-chip" style="border: none; cursor: pointer">
+							Filter
+							<span>▾</span>
+						</button>
+					</div>
 
-        <div class="badge-grid" data-toggle-group="dashboard-tabs">
-          <button class="badge active" data-toggle="tab-dashboard">SUMM AGENT</button>
-          <button class="badge" data-toggle="tab-dashboard">SUMM LEADER</button>
-          <button class="badge" data-toggle="tab-dashboard">AGENT YTD · FYP</button>
-          <button class="badge" data-toggle="tab-dashboard">LEADER YTD · FYP</button>
-          <button class="badge" data-toggle="tab-dashboard">AGENT MTD</button>
-          <button class="badge" data-toggle="tab-dashboard">AGENT YTD</button>
-          <button class="badge" data-toggle="tab-dashboard">LEADER MTD</button>
-          <button class="badge" data-toggle="tab-dashboard">LEADER YTD</button>
-          <button class="badge" data-toggle="tab-dashboard">FLC SHEET I</button>
-        </div>
+					<div class="badge-grid" data-toggle-group="dashboard-tabs">
+						<button class="badge active" data-toggle="tab-dashboard">
+							SUMM AGENT
+						</button>
+						<button class="badge" data-toggle="tab-dashboard">
+							SUMM LEADER
+						</button>
+						<button class="badge" data-toggle="tab-dashboard">
+							AGENT YTD · FYP
+						</button>
+						<button class="badge" data-toggle="tab-dashboard">
+							LEADER YTD · FYP
+						</button>
+						<button class="badge" data-toggle="tab-dashboard">AGENT MTD</button>
+						<button class="badge" data-toggle="tab-dashboard">AGENT YTD</button>
+						<button class="badge" data-toggle="tab-dashboard">
+							LEADER MTD
+						</button>
+						<button class="badge" data-toggle="tab-dashboard">
+							LEADER YTD
+						</button>
+						<button class="badge" data-toggle="tab-dashboard">
+							FLC SHEET I
+						</button>
+					</div>
 
-        <div class="chart-panels">
-          <section class="panel">
-            <h2>Weighted APE per Case per Community.</h2>
-            <div class="line-chart">
-              <svg viewBox="0 0 400 220" role="img" aria-label="Line chart">
-                <rect width="400" height="220" fill="#fff" rx="24"></rect>
-                <g stroke="#f0f0f0" stroke-width="1">
-                  <line x1="40" y1="30" x2="40" y2="190"></line>
-                  <line x1="40" y1="190" x2="360" y2="190"></line>
-                  <line x1="90" y1="190" x2="90" y2="50"></line>
-                  <line x1="140" y1="190" x2="140" y2="60"></line>
-                  <line x1="190" y1="190" x2="190" y2="80"></line>
-                  <line x1="240" y1="190" x2="240" y2="40"></line>
-                  <line x1="290" y1="190" x2="290" y2="90"></line>
-                  <line x1="340" y1="190" x2="340" y2="50"></line>
-                </g>
-                <polyline points="40,170 90,120 140,80 190,150 240,60 290,150 340,100" fill="none" stroke="#c40000" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></polyline>
-              </svg>
-            </div>
-            <div class="metric-pair">
-              <div>TOTAL UNIT<strong>75</strong></div>
-              <div>TOTAL Weighted CASE<strong>50</strong></div>
-            </div>
-          </section>
+					<div class="chart-panels">
+						<section class="panel">
+							<h2>Weighted APE per Case per Community.</h2>
+							<div class="line-chart">
+								<svg viewBox="0 0 400 220" role="img" aria-label="Line chart">
+									<rect width="400" height="220" fill="#fff" rx="24"></rect>
+									<g stroke="#f0f0f0" stroke-width="1">
+										<line x1="40" y1="30" x2="40" y2="190"></line>
+										<line x1="40" y1="190" x2="360" y2="190"></line>
+										<line x1="90" y1="190" x2="90" y2="50"></line>
+										<line x1="140" y1="190" x2="140" y2="60"></line>
+										<line x1="190" y1="190" x2="190" y2="80"></line>
+										<line x1="240" y1="190" x2="240" y2="40"></line>
+										<line x1="290" y1="190" x2="290" y2="90"></line>
+										<line x1="340" y1="190" x2="340" y2="50"></line>
+									</g>
+									<polyline
+										points="40,170 90,120 140,80 190,150 240,60 290,150 340,100"
+										fill="none"
+										stroke="#c40000"
+										stroke-width="6"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+									></polyline>
+								</svg>
+							</div>
+							<div class="metric-pair">
+								<div>TOTAL UNIT<strong>75</strong></div>
+								<div>TOTAL Weighted CASE<strong>50</strong></div>
+							</div>
+						</section>
 
-          <section class="panel">
-            <h2>Weighted Case berdasarkan PEC Flag</h2>
-            <div class="donut-chart">
-              <svg viewBox="0 0 260 260" role="img" aria-label="Donut chart">
-                <circle cx="130" cy="130" r="100" fill="none" stroke="#253455" stroke-width="40" stroke-dasharray="470" stroke-dashoffset="70" stroke-linecap="round" opacity="0.2"></circle>
-                <circle cx="130" cy="130" r="100" fill="none" stroke="#33486c" stroke-width="40" stroke-dasharray="470" stroke-dashoffset="80" stroke-linecap="round"></circle>
-                <circle cx="130" cy="130" r="100" fill="none" stroke="#c40000" stroke-width="40" stroke-dasharray="150" stroke-dashoffset="120" stroke-linecap="butt"></circle>
-                <circle cx="130" cy="130" r="70" fill="#fff"></circle>
-                <text x="130" y="120" text-anchor="middle" font-size="22" font-weight="700">Total</text>
-                <text x="130" y="150" text-anchor="middle" font-size="36" font-weight="800">85</text>
-              </svg>
-            </div>
-            <div class="metric-pair">
-              <div>PEC Apprentice<strong>25%</strong></div>
-              <div>PEC Member<strong>75%</strong></div>
-            </div>
-          </section>
-        </div>
+						<section class="panel">
+							<h2>Weighted Case berdasarkan PEC Flag</h2>
+							<div class="donut-chart" data-pec-chart>
+								<canvas
+									id="desktopPecDonutChart"
+									aria-label="Weighted Case berdasarkan PEC Flag chart"
+								></canvas>
+								<div class="donut-chart__labels">
+									<span class="donut-chart__label donut-chart__label--left"
+										>25%</span
+									>
+									<span class="donut-chart__label donut-chart__label--right"
+										>75%</span
+									>
+								</div>
+							</div>
+							<div class="metric-pair">
+								<div>PEC Apprentice<strong>25%</strong></div>
+								<div>PEC Member<strong>75%</strong></div>
+							</div>
+						</section>
+					</div>
 
-        <h3 style="margin:0 0 16px;color:var(--gray-700);">75 results</h3>
-        <div class="unit-list" data-panel="dashboard" data-view="desktop"></div>
-      </main>
-    </div>
-  </div>
+					<h3 style="margin: 0 0 16px; color: var(--gray-700)">75 results</h3>
+					<div
+						class="unit-list"
+						data-panel="dashboard"
+						data-view="desktop"
+					></div>
+				</main>
+			</div>
+		</div>
 
-  <div class="mobile-only">
-    <div class="mobile-page">
-      <section class="mobile-hero">
-        <div class="mobile-toolbar">
-          <span style="font-size:26px;">☰</span>
-          <div style="display:flex;gap:16px;font-size:18px;">🔍 🔔 👤</div>
-        </div>
-        <h1>Dashboard</h1>
-        <p style="margin:0 0 16px;color:rgba(255,255,255,0.8);max-width:260px;">Monitor Weighted APE and PEC contributions wherever you are.</p>
-        <div class="mobile-tabs" data-toggle-group="mobile-dashboard">
-          <button class="mobile-tab active" data-toggle="mobile">SUMM AGENT</button>
-          <button class="mobile-tab" data-toggle="mobile">SUMM LEADER</button>
-          <button class="mobile-tab" data-toggle="mobile">AGENT YTD</button>
-        </div>
-      </section>
+		<div class="mobile-only">
+			<div
+				class="mobile-drawer__scrim"
+				data-mobile-scrim
+				aria-hidden="true"
+			></div>
+			<aside class="mobile-drawer" data-mobile-drawer aria-hidden="true">
+				<div class="drawer-brand">
+					<div class="drawer-brand__logo">
+						<img
+							src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=160&q=60"
+							alt="Connect Collaborate"
+						/>
+					</div>
+					<div class="drawer-brand__text">
+						<strong>CONNECT</strong>
+						<span>COLLABORATE</span>
+					</div>
+					<button
+						class="mobile-drawer__close"
+						type="button"
+						aria-label="Close menu"
+						data-mobile-drawer-close
+					>
+						&times;
+					</button>
+				</div>
+				<nav class="drawer-nav">
+					<a class="drawer-nav__item active" href="dashboard.html">
+						<span class="drawer-nav__icon">👤</span>
+						Dashboard
+					</a>
+					<a class="drawer-nav__item" href="report.html">
+						<span class="drawer-nav__icon">📄</span>
+						Sinkronisasi Data Report
+					</a>
+					<a class="drawer-nav__item" href="login.html">
+						<span class="drawer-nav__icon">↩</span>
+						Logout
+					</a>
+				</nav>
+			</aside>
+			<div class="mobile-page">
+				<section class="mobile-hero">
+					<div class="mobile-toolbar" data-mobile-toolbar>
+						<button
+							class="mobile-menu-toggle"
+							type="button"
+							aria-label="Open menu"
+							data-mobile-menu-toggle
+						>
+							<svg
+								width="31"
+								height="31"
+								viewBox="0 0 31 31"
+								fill="none"
+								xmlns="http://www.w3.org/2000/svg"
+							>
+								<path
+									d="M3.875 7.75L27.125 7.75M3.875 15.5L27.125 15.5M3.875 23.25L27.125 23.25"
+									stroke="white"
+									stroke-width="2.5"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+								/>
+							</svg>
+						</button>
+						<div style="display: flex; gap: 16px; font-size: 18px">
+							<svg
+								width="23"
+								height="23"
+								viewBox="0 0 23 23"
+								fill="none"
+								xmlns="http://www.w3.org/2000/svg"
+							>
+								<path
+									d="M18.7833 20.125L12.7458 14.0875C12.2667 14.4708 11.7156 14.7743 11.0927 14.9979C10.4698 15.2215 9.80694 15.3333 9.10417 15.3333C7.36319 15.3333 5.88992 14.7302 4.68433 13.524C3.47875 12.3178 2.87564 10.8445 2.875 9.10417C2.87436 7.36383 3.47747 5.89056 4.68433 4.68433C5.89119 3.47811 7.36447 2.875 9.10417 2.875C10.8439 2.875 12.3175 3.47811 13.525 4.68433C14.7325 5.89056 15.3353 7.36383 15.3333 9.10417C15.3333 9.80694 15.2215 10.4698 14.9979 11.0927C14.7743 11.7156 14.4708 12.2667 14.0875 12.7458L20.125 18.7833L18.7833 20.125ZM9.10417 13.4167C10.3021 13.4167 11.3205 12.9976 12.1593 12.1593C12.9982 11.3211 13.4173 10.3027 13.4167 9.10417C13.416 7.90561 12.9969 6.88754 12.1593 6.04996C11.3218 5.21238 10.3034 4.79294 9.10417 4.79167C7.90497 4.79039 6.8869 5.20982 6.04996 6.04996C5.21301 6.8901 4.79358 7.90817 4.79167 9.10417C4.78975 10.3002 5.20918 11.3186 6.04996 12.1593C6.89074 13.0001 7.90881 13.4192 9.10417 13.4167Z"
+									fill="white"
+								/>
+							</svg>
 
-      <main class="mobile-body">
-        <article class="mobile-card" style="margin-bottom:18px;">
-          <header style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-            <h3 style="margin:0;font-size:16px;">Weighted APE per Case per Community.</h3>
-            <span style="font-size:12px;color:var(--gray-500);">75 results</span>
-          </header>
-          <div class="line-chart" style="height:180px;">
-            <svg viewBox="0 0 320 180">
-              <polyline points="20,150 70,110 120,70 170,120 220,60 270,130 310,90" fill="none" stroke="#c40000" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></polyline>
-            </svg>
-          </div>
-          <div class="metric-pair" style="margin-top:0;gap:18px;">
-            <div>Total Unit<strong>75</strong></div>
-            <div>Total Weighted Case<strong>50</strong></div>
-          </div>
-        </article>
+							<svg
+								width="21"
+								height="21"
+								viewBox="0 0 21 21"
+								fill="none"
+								xmlns="http://www.w3.org/2000/svg"
+							>
+								<path
+									d="M18.0501 13.999C17.982 13.917 17.9151 13.835 17.8495 13.7558C16.9472 12.6644 16.4012 12.0057 16.4012 8.91598C16.4012 7.31637 16.0186 6.00387 15.2643 5.01949C14.7081 4.29228 13.9563 3.74063 12.9654 3.33293C12.9526 3.32584 12.9412 3.31653 12.9317 3.30545C12.5753 2.11189 11.5999 1.3125 10.4999 1.3125C9.39987 1.3125 8.42493 2.11189 8.0685 3.30422C8.05899 3.31489 8.04776 3.3239 8.03528 3.33088C5.72282 4.28285 4.59899 6.10928 4.59899 8.91475C4.59899 12.0057 4.05389 12.6644 3.15073 13.7546C3.0851 13.8338 3.01825 13.9141 2.95016 13.9978C2.77429 14.2099 2.66286 14.468 2.62906 14.7414C2.59526 15.0149 2.6405 15.2923 2.75944 15.5408C3.01251 16.074 3.55186 16.405 4.16751 16.405H16.8368C17.4496 16.405 17.9853 16.0744 18.2391 15.5437C18.3586 15.2951 18.4043 15.0175 18.3708 14.7437C18.3372 14.4699 18.226 14.2115 18.0501 13.999ZM10.4999 19.6875C11.0926 19.687 11.6741 19.5261 12.1828 19.2219C12.6914 18.9177 13.1083 18.4815 13.389 17.9595C13.4023 17.9345 13.4088 17.9065 13.408 17.8782C13.4072 17.8499 13.3991 17.8223 13.3845 17.7981C13.3699 17.7739 13.3493 17.7538 13.3246 17.7399C13.3 17.726 13.2722 17.7187 13.2439 17.7188H7.75678C7.72845 17.7187 7.70058 17.7259 7.67588 17.7398C7.65117 17.7536 7.63048 17.7737 7.61582 17.7979C7.60116 17.8222 7.59303 17.8498 7.59221 17.8781C7.5914 17.9064 7.59793 17.9345 7.61118 17.9595C7.89194 18.4814 8.30871 18.9176 8.81729 19.2218C9.32586 19.526 9.90729 19.6869 10.4999 19.6875Z"
+									fill="white"
+								/>
+							</svg>
+							<svg
+								width="21"
+								height="21"
+								viewBox="0 0 21 21"
+								fill="none"
+								xmlns="http://www.w3.org/2000/svg"
+							>
+								<path
+									fill-rule="evenodd"
+									clip-rule="evenodd"
+									d="M10.5 3.5C9.27567 3.49978 8.07269 3.82068 7.01114 4.43068C5.94958 5.04067 5.06658 5.91843 4.45027 6.97634C3.83397 8.03424 3.50591 9.23529 3.49884 10.4596C3.49178 11.6839 3.80595 12.8887 4.41001 13.9536C4.81829 13.423 5.34314 12.9934 5.94396 12.698C6.54478 12.4026 7.20549 12.2493 7.87501 12.25H13.125C13.7945 12.2493 14.4552 12.4026 15.0561 12.698C15.6569 12.9934 16.1817 13.423 16.59 13.9536C17.1941 12.8887 17.5082 11.6839 17.5012 10.4596C17.4941 9.23529 17.1661 8.03424 16.5497 6.97634C15.9334 5.91843 15.0504 5.04067 13.9889 4.43068C12.9273 3.82068 11.7243 3.49978 10.5 3.5ZM17.4501 15.8165C18.62 14.2913 19.2528 12.4222 19.25 10.5C19.25 5.66738 15.3326 1.75 10.5 1.75C5.66739 1.75 1.75001 5.66738 1.75001 10.5C1.74712 12.4222 2.37993 14.2914 3.54989 15.8165L3.54551 15.8323L3.85613 16.1936C4.67678 17.1531 5.69572 17.9232 6.84271 18.4508C7.98971 18.9785 9.23747 19.2511 10.5 19.25C12.2739 19.2533 14.0065 18.7144 15.4656 17.7056C16.0877 17.2758 16.6518 16.7676 17.1439 16.1936L17.4545 15.8323L17.4501 15.8165ZM10.5 5.25C9.80382 5.25 9.13614 5.52656 8.64385 6.01885C8.15157 6.51113 7.87501 7.17881 7.87501 7.875C7.87501 8.57119 8.15157 9.23887 8.64385 9.73116C9.13614 10.2234 9.80382 10.5 10.5 10.5C11.1962 10.5 11.8639 10.2234 12.3562 9.73116C12.8484 9.23887 13.125 8.57119 13.125 7.875C13.125 7.17881 12.8484 6.51113 12.3562 6.01885C11.8639 5.52656 11.1962 5.25 10.5 5.25Z"
+									fill="white"
+								/>
+							</svg>
+						</div>
+					</div>
+					<div style="position: relative; width: 100%; height: 100%">
+						<img
+							src="assets/img/bg-mobile-dashboard.png"
+							alt="Background"
+							style="
+								position: relative;
+								inset: 0;
+								width: 100%;
+								height: 100%;
+								object-fit: contain;
+								object-position: top;
+								z-index: 0;
+							"
+						/>
+						<h1
+							style="
+								position: absolute;
+								/* 
+							top: 50%;
+							left: 50%;
+							transform: translate(-50%, -50%);
+							z-index: 1;
+							margin: 0;
+							color: white; */
+								top: 32px;
+								left: 32px;
+							"
+						>
+							Dashboard
+						</h1>
+					</div>
+					<div class="mobile-tabs-shell">
+						<div class="mobile-tabs" data-toggle-group="mobile-dashboard">
+							<button class="mobile-tab active" data-toggle="mobile">
+								<img src="assets/icons/summ_agent.svg" alt="SUMM AGENT" />
 
-        <article class="mobile-card" style="margin-bottom:18px;">
-          <header style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-            <h3 style="margin:0;font-size:16px;">Weighted Case berdasarkan PEC Flag</h3>
-            <div style="font-size:12px;color:var(--gray-500);">PEC Apprentice · PEC Member</div>
-          </header>
-          <div class="donut-chart" style="height:200px;">
-            <svg viewBox="0 0 220 220">
-              <circle cx="110" cy="110" r="80" fill="none" stroke="#33486c" stroke-width="32" stroke-dasharray="400" stroke-dashoffset="80"></circle>
-              <circle cx="110" cy="110" r="80" fill="none" stroke="#c40000" stroke-width="32" stroke-dasharray="140" stroke-dashoffset="120"></circle>
-              <circle cx="110" cy="110" r="55" fill="#fff"></circle>
-              <text x="110" y="110" text-anchor="middle" dominant-baseline="middle" font-size="30" font-weight="800">85</text>
-            </svg>
-          </div>
-        </article>
+								SUMM AGENT
+							</button>
+							<button class="mobile-tab" data-toggle="mobile">
+								<img src="assets/icons/summ_leader.svg" alt="SUMM AGENT" />
 
-        <p style="font-weight:600;color:var(--gray-600);">75 results</p>
-        <div class="unit-list" style="gap:14px;">
-          <!-- repeating mobile cards -->
-          <article class="mobile-card" style="padding:18px;">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-              <span class="unit-card__tag">ASSEMBLE</span>
-              <span style="font-size:12px;color:var(--gray-500);">TOTAL + PRU WORKS</span>
-            </div>
-            <div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:12px;">
-              <div>
-                <span class="tag-label">Unit Name</span>
-                <p class="value" style="margin:4px 0 0;">SHERLY MARISKA</p>
-              </div>
-              <div>
-                <span class="tag-label">Weighted Case</span>
-                <p class="value" style="margin:4px 0 0;">3</p>
-              </div>
-              <div>
-                <span class="tag-label">Unit Core</span>
-                <p class="value" style="margin:4px 0 0;">02364513</p>
-              </div>
-              <div>
-                <span class="tag-label">Unit Type</span>
-                <p class="value" style="margin:4px 0 0;">AA</p>
-              </div>
-            </div>
-            <div class="status-pill" style="margin-top:12px;text-align:left;">
-              <span>Weighted APE</span>
-              <strong>91,421,649</strong>
-            </div>
-          </article>
-          <article class="mobile-card" style="padding:18px;">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-              <span class="unit-card__tag">ASSEMBLE</span>
-              <span style="font-size:12px;color:var(--gray-500);">TOTAL + PRU WORKS</span>
-            </div>
-            <div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:12px;">
-              <div>
-                <span class="tag-label">Unit Name</span>
-                <p class="value" style="margin:4px 0 0;">SHERLY MARISKA</p>
-              </div>
-              <div>
-                <span class="tag-label">Weighted Case</span>
-                <p class="value" style="margin:4px 0 0;">3</p>
-              </div>
-              <div>
-                <span class="tag-label">Unit Core</span>
-                <p class="value" style="margin:4px 0 0;">02364513</p>
-              </div>
-              <div>
-                <span class="tag-label">Unit Type</span>
-                <p class="value" style="margin:4px 0 0;">AA</p>
-              </div>
-            </div>
-            <div class="status-pill" style="margin-top:12px;text-align:left;">
-              <span>Weighted APE</span>
-              <strong>91,421,649</strong>
-            </div>
-          </article>
-          <article class="mobile-card" style="padding:18px;">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-              <span class="unit-card__tag">ASSEMBLE</span>
-              <span style="font-size:12px;color:var(--gray-500);">TOTAL + PRU WORKS</span>
-            </div>
-            <div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:12px;">
-              <div>
-                <span class="tag-label">Unit Name</span>
-                <p class="value" style="margin:4px 0 0;">SHERLY MARISKA</p>
-              </div>
-              <div>
-                <span class="tag-label">Weighted Case</span>
-                <p class="value" style="margin:4px 0 0;">3</p>
-              </div>
-              <div>
-                <span class="tag-label">Unit Core</span>
-                <p class="value" style="margin:4px 0 0;">02364513</p>
-              </div>
-              <div>
-                <span class="tag-label">Unit Type</span>
-                <p class="value" style="margin:4px 0 0;">AA</p>
-              </div>
-            </div>
-            <div class="status-pill" style="margin-top:12px;text-align:left;">
-              <span>Weighted APE</span>
-              <strong>91,421,649</strong>
-            </div>
-          </article>
-          <article class="mobile-card" style="padding:18px;">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-              <span class="unit-card__tag">ASSEMBLE</span>
-              <span style="font-size:12px;color:var(--gray-500);">TOTAL + PRU WORKS</span>
-            </div>
-            <div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:12px;">
-              <div>
-                <span class="tag-label">Unit Name</span>
-                <p class="value" style="margin:4px 0 0;">SHERLY MARISKA</p>
-              </div>
-              <div>
-                <span class="tag-label">Weighted Case</span>
-                <p class="value" style="margin:4px 0 0;">3</p>
-              </div>
-              <div>
-                <span class="tag-label">Unit Core</span>
-                <p class="value" style="margin:4px 0 0;">02364513</p>
-              </div>
-              <div>
-                <span class="tag-label">Unit Type</span>
-                <p class="value" style="margin:4px 0 0;">AA</p>
-              </div>
-            </div>
-            <div class="status-pill" style="margin-top:12px;text-align:left;">
-              <span>Weighted APE</span>
-              <strong>91,421,649</strong>
-            </div>
-          </article>
-        </div>
-      </main>
+								SUMM LEADER
+							</button>
+							<button class="mobile-tab" data-toggle="mobile">
+								<img src="assets/icons/agent_ytd_fyp.svg" alt="AGENT YTD" />
 
-      <nav class="mobile-bottom-nav">
-        <div class="bottom-nav-grid">
-          <div class="bottom-item active">🏠<br>Beranda</div>
-          <div class="bottom-item">📰<br>News</div>
-          <div class="scan-fab">📷</div>
-          <div class="bottom-item">🎯<br>Milestone</div>
-          <div class="bottom-item">➕<br>Invite</div>
-        </div>
-      </nav>
-    </div>
-  </div>
+								AGENT YTD - FYP
+							</button>
+							<button class="mobile-tab" data-toggle="mobile">
+								<img src="assets/icons/leader_ytd_fyp.svg" alt="AGENT YTD" />
 
-  <script src="assets/js/main.js"></script>
-  <script>
-    const unitList = document.querySelector('[data-unit-list="desktop"]');
-    if (unitList) {
-      const entries = Array.from({length:6}, (_,i) => ({
-        name:'SHERLY MARISKA', status:'A', office:'CA'+(i+1), joint:'2/20/2019', unitCode:'02364513', unitType:'AA', pec:'PEC Apprentice', mentor:'......', totalCase:3, weightedApe:'91,421,649'
-      }));
-      unitList.innerHTML = entries.map(() => `
+								LEADER YTD - FYP
+							</button>
+							<button class="mobile-tab" data-toggle="mobile">
+								<img src="assets/icons/agent_mtd.svg" alt="AGENT YTD" />
+
+								AGENT MTD
+							</button>
+							<button class="mobile-tab" data-toggle="mobile">
+								<img src="assets/icons/agent_ytd.svg" alt="AGENT YTD" />
+
+								AGENT YTD
+							</button>
+							<button class="mobile-tab" data-toggle="mobile">
+								<img src="assets/icons/leader_mtd.svg" alt="AGENT YTD" />
+
+								LEADER MTD
+							</button>
+							<button class="mobile-tab" data-toggle="mobile">
+								<img src="assets/icons/leader_ytd.svg" alt="AGENT YTD" />
+
+								LEADER YTD
+							</button>
+							<button class="mobile-tab" data-toggle="mobile">
+								<img src="assets/icons/flc_sheet_1.svg" alt="AGENT YTD" />
+
+								FLC SHEET 1
+							</button>
+						</div>
+					</div>
+				</section>
+
+				<main class="mobile-body">
+					<article class="mobile-card" style="margin-bottom: 18px">
+						<header
+							style="
+								display: flex;
+								justify-content: space-between;
+								align-items: center;
+								margin-bottom: 12px;
+							"
+						>
+							<h3 style="margin: 0; font-size: 12px">
+								Weighted APE per Case per Community.
+							</h3>
+						</header>
+						<div class="line-chart" style="height: 180px">
+							<canvas
+								id="mobileCommunityChart"
+								aria-label="Weighted APE per Case per Community chart mobile"
+							></canvas>
+						</div>
+						<div class="metric-pair" style="margin-top: 0; gap: 18px">
+							<div>Total Unit<strong>75</strong></div>
+							<div>Total Weighted Case<strong>50</strong></div>
+						</div>
+					</article>
+
+					<article class="mobile-card" style="margin-bottom: 18px">
+						<header
+							style="
+								display: flex;
+								justify-content: space-between;
+								align-items: center;
+								margin-bottom: 12px;
+							"
+						>
+							<h3 style="margin: 0; font-size: 12px">
+								Weighted Case berdasarkan PEC Flag
+							</h3>
+							<!-- <div style="font-size: 12px; color: var(--gray-500)">
+								PEC Apprentice · PEC Member
+							</div> -->
+						</header>
+						<div class="donut-chart" style="height: 200px" data-pec-chart>
+							<canvas
+								id="mobilePecDonutChart"
+								aria-label="Weighted Case berdasarkan PEC Flag chart mobile"
+							></canvas>
+							<div class="donut-chart__labels">
+								<span class="donut-chart__label donut-chart__label--left"
+									>25%</span
+								>
+								<span class="donut-chart__label donut-chart__label--right"
+									>75%</span
+								>
+							</div>
+						</div>
+					</article>
+
+					<p style="font-weight: 600; color: var(--gray-600)">75 results</p>
+					<div class="unit-list" style="gap: 14px" x-data="{ items: Array.from({ length: 75 }, (_, i) => i + 1) }">
+						<!-- repeating mobile cards -->
+                          <template x-for="n in items" :key="n">
+						<div style="display: flex; gap: 8px;">
+							<article class="mobile-card" style="padding: 18px;flex: 2;">
+								<div
+									style="
+										display: flex;
+										justify-content: space-between;
+										align-items: center;
+										margin-bottom: 12px;
+									"
+								>
+									<span class="unit-card__tag" style="font-size: 12px"
+										>ASSEMBLE</span
+									>
+								</div>
+								<div>
+									<span class="tag-label">Unit Name</span>
+									<p class="value" style="margin: 4px 0 0">SHERLY MARISKA</p>
+								</div>
+							</article>
+							<article class="mobile-card" style="padding: 18px;flex: 1">
+								<span class="unit-card__tag" style="font-size: 12px"
+									>TOTAL + PRU WORKS</span
+								>
+								<div>
+									<span class="tag-label">Weighted Case</span>
+									<p class="value" style="margin: 4px 0 0">3</p>
+								</div>
+								<div></div>
+								<div>
+									<span class="tag-label">Weighted APE</span>
+									<p class="value" style="margin: 4px 0 0">91,421,649</p>
+								</div>
+							</article>
+						</div>
+                        </template>
+					</div>
+				</main>
+
+				<nav class="mobile-bottom-nav">
+					<div class="bottom-nav-grid">
+						<div class="bottom-item active">🏠<br />Beranda</div>
+						<div class="bottom-item">📰<br />News</div>
+						<div class="scan-fab">📷</div>
+						<div class="bottom-item">🎯<br />Milestone</div>
+						<div class="bottom-item">➕<br />Invite</div>
+					</div>
+				</nav>
+			</div>
+		</div>
+
+		<script src="assets/js/main.js"></script>
+		<script>
+			const unitList = document.querySelector('[data-unit-list="desktop"]');
+			if (unitList) {
+				const entries = Array.from({ length: 6 }, (_, i) => ({
+					name: "SHERLY MARISKA",
+					status: "A",
+					office: "CA" + (i + 1),
+					joint: "2/20/2019",
+					unitCode: "02364513",
+					unitType: "AA",
+					pec: "PEC Apprentice",
+					mentor: "......",
+					totalCase: 3,
+					weightedApe: "91,421,649",
+				}));
+				unitList.innerHTML = entries
+					.map(
+						() => `
         <article class="unit-card">
           <div>
             <span class="unit-card__tag">ASSEMBLE</span>
@@ -337,8 +518,10 @@
             <span>Weighted Case 3</span>
           </div>
         </article>
-      `).join('');
-    }
-  </script>
-</body>
+      `
+					)
+					.join("");
+			}
+		</script>
+	</body>
 </html>
