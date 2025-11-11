@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Login · Connect Collaborate</title>
+		<!-- Tailwind Play CDN -->
+		<!-- <script src="https://cdn.tailwindcss.com"></script> -->
+		<link rel="stylesheet" href="assets/css/base.css" />
+	</head>
+	<body>
+		<div class="desktop-only">
+			<div class="login-split">
+				<section class="login-visual">
+					<div style="position: relative; z-index: 1">
+						<img
+							src="https://dummyimage.com/96x96/ffffff/000000&text=CC"
+							alt="Logo"
+							style="width: 96px; height: 96px; border-radius: 28px"
+						/>
+						<h1 style="font-size: 60px; margin: 36px 0 8px">Connect</h1>
+						<h1 style="font-size: 60px; margin: 0 0 24px">Collaborate</h1>
+						<p style="max-width: 420px; font-size: 16px; line-height: 1.5">
+							Lorem Ipsum is simply dummy text of the printing and typesetting
+							industry. Lorem Ipsum has been the industry's standard dummy text
+							ever since the 1500s.
+						</p>
+					</div>
+				</section>
+				<section class="login-form-wrapper">
+					<div>
+						<p style="margin: 0; color: var(--gray-600); font-weight: 600">
+							Welcome to
+						</p>
+						<h2 style="font-size: 28px; color: var(--gray-800)">
+							CONNECT COLLABORATE
+						</h2>
+					</div>
+					<form class="login-form" data-login-form>
+						<input
+							class="input-field"
+							type="text"
+							placeholder="Username"
+							required
+						/>
+						<input
+							class="input-field"
+							type="password"
+							placeholder="Password"
+							required
+						/>
+						<div
+							style="
+								display: flex;
+								align-items: center;
+								justify-content: space-between;
+							"
+						>
+							<button type="submit" class="btn-primary">Login</button>
+							<a href="#" class="text-link">Lupa password?</a>
+						</div>
+					</form>
+				</section>
+			</div>
+		</div>
+
+		<div class="mobile-only">
+			<div class="mobile-page" style="background: #fff">
+				<section
+					class="mobile-hero mobile-hero--login"
+					style="
+						position: relative;
+						overflow: hidden;
+						color: white;
+						padding: 0;
+						/* height: 600px; */
+					"
+				>
+					<img
+						src="assets/img/bg-mobile-login.png"
+						alt="Background"
+						style="
+							position: relative;
+							inset: 0;
+							width: 100%;
+							height: 100%;
+							object-fit: contain;
+							object-position: top;
+							z-index: 0;
+						"
+					/>
+					<div
+						style="
+							position: absolute;
+							z-index: 1;
+							top: 50%;
+							left: 50%;
+							transform: translate(-50%, -50%);
+							text-align: center;
+						"
+					>
+						<h1
+							style="
+								font-size: 25px;
+								font-weight: bold;
+								line-height: 1.2;
+								margin: 40px 0 8px;
+								display: flex;
+								align-items: center;
+								gap: 12px;
+							"
+						>
+							<svg
+								width="43"
+								height="39"
+								viewBox="0 0 43 39"
+								fill="none"
+								xmlns="http://www.w3.org/2000/svg"
+							>
+								<g clip-path="url(#clip0_29_389)">
+									<path
+										d="M20.5338 39C20.241 39 19.9482 39 19.6359 39C19.5383 38.9811 19.4212 38.9622 19.3236 38.9622C17.7621 38.9244 16.2396 38.7166 14.7172 38.3387C11.6527 37.564 8.92007 36.1657 6.53877 34.125C4.37218 32.2544 2.71308 30.0058 1.58099 27.4172C0.702639 25.4142 0.214668 23.3358 0.038998 21.1817C-0.0976339 19.4811 -0.0195585 17.7805 0.253705 16.0988C0.644082 13.9826 1.34676 11.9796 2.38126 10.109C4.17699 6.8968 6.73396 4.36482 10.0326 2.56977C12.5701 1.1904 15.2832 0.3968 18.172 0.113369C19.4798 -0.018898 20.768 -0.018898 22.0758 0.0566834C23.7349 0.170055 25.3744 0.415695 26.975 0.888079C28.6536 1.37936 30.2346 2.07849 31.6986 3.00436C33.2405 3.98692 34.5873 5.17732 35.7975 6.53779C36.4611 7.27471 36.3636 8.18168 35.5828 8.76744C33.7285 10.1657 31.8742 11.5451 30.0199 12.9244C29.2197 13.5291 28.4389 13.4346 27.7557 12.7355C26.8579 11.8096 25.8624 11.0349 24.7108 10.468C23.0712 9.65552 21.3145 9.39099 19.4993 9.52325C17.8402 9.63663 16.3567 10.1846 15.0295 11.1483C13.4484 12.3009 12.3749 13.8125 11.7113 15.6076C11.0281 17.4593 10.911 19.3866 11.2038 21.314C11.4966 23.2035 12.2188 24.923 13.4875 26.4157C14.8148 27.9651 16.4934 28.9477 18.5429 29.3445C19.6164 29.5523 20.7094 29.5523 21.783 29.4201C23.0517 29.2689 24.2424 28.8721 25.3354 28.2485C26.3699 27.6628 27.2483 26.8881 28.0681 26.0378C28.7512 25.3387 29.5124 25.282 30.3127 25.8299C30.8788 26.2267 31.4448 26.6047 31.9913 27.0015C33.2405 27.8706 34.5093 28.7398 35.7585 29.609C36.5783 30.1759 36.6759 31.1017 36.0317 31.8576C35.3095 32.689 34.5483 33.4826 33.7285 34.2195C32.1865 35.5799 30.4689 36.657 28.556 37.4506C26.3699 38.3387 24.0862 38.8111 21.7244 38.9433C21.334 38.9433 20.9437 38.9811 20.5338 39Z"
+										fill="white"
+									/>
+									<path
+										d="M19.8898 25.8866C16.2007 25.8866 13.1558 22.9767 13.1558 19.4433C13.1558 15.7965 16.1421 12.8677 19.8898 12.8677C23.5983 12.8677 26.6042 15.7965 26.6042 19.4055C26.6238 22.9578 23.5983 25.8677 19.8898 25.8866Z"
+										fill="white"
+									/>
+									<path
+										d="M43.0001 19.3866C43.0001 22.3721 41.9656 24.9607 39.8771 27.1715C39.5648 27.4927 39.2525 27.8328 38.8426 28.0218C37.8666 28.4942 36.6369 28.2296 35.9733 27.3793C35.3097 26.5479 35.3487 25.3386 36.1099 24.5639C36.7931 23.8648 37.3982 23.109 37.7886 22.2209C38.9792 19.5944 38.4132 16.5334 36.3637 14.4549C35.9928 14.0959 35.661 13.6991 35.5439 13.1889C35.1925 11.7529 36.4222 10.3735 37.9252 10.4869C38.5498 10.5247 39.0768 10.7703 39.5062 11.2049C41.3605 13.0189 42.4926 15.1729 42.9025 17.7049C42.9415 17.9694 42.9806 18.234 42.9806 18.4985C43.0196 18.8008 43.0001 19.1032 43.0001 19.3866Z"
+										fill="white"
+									/>
+									<path
+										d="M35.6024 19.5C35.5828 21.3518 34.8411 23.0713 33.3967 24.4884C32.9088 24.9797 32.1671 25.0553 31.5815 24.7151C31.0154 24.375 30.7617 23.7137 31.0154 23.0901C31.0935 22.8823 31.2497 22.6745 31.4253 22.5044C31.9914 21.8997 32.4208 21.2195 32.5965 20.4259C32.9478 18.9143 32.5965 17.5349 31.5425 16.3634C31.2692 16.0611 30.9764 15.7588 30.9374 15.3242C30.8983 14.7195 31.2106 14.1904 31.7767 13.9259C32.3037 13.6803 32.9478 13.7936 33.3772 14.2093C34.1189 14.9085 34.685 15.721 35.0754 16.6468C35.4267 17.516 35.6024 18.423 35.6024 19.5Z"
+										fill="white"
+									/>
+									<path
+										d="M30.2348 19.2544C30.2153 20.6148 29.7663 21.6919 28.888 22.5988C28.4976 22.9956 27.9511 23.0334 27.5607 22.7122C27.1703 22.3721 27.1508 21.8241 27.5217 21.4084C28.1072 20.8038 28.4195 20.1046 28.4 19.2732C28.3805 18.5552 28.1268 17.9317 27.6193 17.4026C27.4241 17.1948 27.2484 17.0058 27.2484 16.7035C27.2289 16.3256 27.4241 16.0044 27.7754 15.8343C28.1072 15.6831 28.5171 15.7587 28.7904 16.0044C29.5321 16.7224 30.0006 17.5727 30.1567 18.5741C30.2153 18.8576 30.2153 19.1032 30.2348 19.2544Z"
+										fill="white"
+									/>
+								</g>
+								<defs>
+									<clipPath id="clip0_29_389">
+										<rect width="43" height="39" fill="white" />
+									</clipPath>
+								</defs>
+							</svg>
+
+							Connect Collaborate
+						</h1>
+						<p
+							style="
+								/* max-width: 320px; */
+								color: rgba(255, 255, 255, 0.9);
+								line-height: 1.6;
+								margin: 0;
+								font-weight: bold;
+								font-size: 9px;
+							"
+						>
+							Lorem Ipsum is simply dummy text of the printing and typesetting
+							industry. Lorem Ipsum has been the industry's standard dummy text
+							ever since the 1500s,
+						</p>
+					</div>
+				</section>
+
+				<main
+					class="mobile-body"
+					style="margin-top: 100px; padding-bottom: 140px"
+				>
+					<article
+						class="mobile-card"
+						style="padding: 26px; margin-bottom: 60px"
+					>
+						<p style="margin: 0; color: var(--gray-600); font-weight: 600">
+							Welcome to
+						</p>
+						<h2 style="margin: 4px 0 24px; color: var(--gray-800)">
+							CONNECT COLLABORATE
+						</h2>
+						<form class="login-form" data-login-form>
+							<input
+								class="input-field"
+								type="text"
+								placeholder="Username"
+								required
+							/>
+							<input
+								class="input-field"
+								type="password"
+								placeholder="Password"
+								required
+							/>
+							<button type="submit" class="btn-primary" style="width: 140px">
+								Login
+							</button>
+						</form>
+						<div style="margin-top: 12px; text-align: right">
+							<a href="#" class="text-link">Lupa password?</a>
+						</div>
+					</article>
+				</main>
+
+				<!-- <nav class="mobile-bottom-nav">
+        <div class="bottom-nav-grid">
+          <div class="bottom-item active">🏠<br>Beranda</div>
+          <div class="bottom-item">📰<br>News</div>
+          <div class="scan-fab">📷</div>
+          <div class="bottom-item">🎯<br>Milestone</div>
+          <div class="bottom-item">➕<br>Invite</div>
+        </div>
+      </nav> -->
+			</div>
+		</div>
+
+		<script>
+			document.querySelectorAll("[data-login-form]").forEach((form) => {
+				form.addEventListener("submit", (event) => {
+					event.preventDefault();
+					window.location.href = "dashboard.html";
+				});
+			});
+		</script>
+	</body>
+</html>

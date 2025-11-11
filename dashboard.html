@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard · Connect Collaborate</title>
+  <link rel="stylesheet" href="assets/css/base.css">
+</head>
+<body>
+  <div class="desktop-only">
+    <div class="page-shell">
+      <aside class="sidebar">
+        <div class="sidebar__brand">
+          <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=160&q=60" alt="Logo">
+          <h1>CONNECT<br>COLLABORATE</h1>
+        </div>
+        <nav>
+          <a class="nav-link active" href="dashboard.html">Dashboard</a>
+          <a class="nav-link" href="report.html">Sinkronisasi Data Report</a>
+          <a class="nav-link" href="login.html">Logout</a>
+        </nav>
+      </aside>
+
+      <main class="main-area">
+        <header class="top-bar">
+          <div>
+            <button class="icon-button" aria-label="Menu">
+              &#9776;
+            </button>
+            <h1 style="margin:12px 0 0; font-size:28px; color:var(--gray-800);">Dashboard</h1>
+          </div>
+          <div class="top-bar__actions">
+            <button class="icon-button" aria-label="Search">🔍</button>
+            <button class="icon-button" aria-label="Notifications">🔔</button>
+            <button class="icon-button" aria-label="Profile">👤</button>
+          </div>
+        </header>
+
+        <div class="search-filter">
+          <label class="input-chip" style="gap:8px;">
+            🔎
+            <input type="text" placeholder="Search by keyword" data-list-filter=".unit-list[data-view='desktop']" style="border:none;outline:none;font:inherit;width:100%;">
+          </label>
+          <button class="select-chip" style="border:none;cursor:pointer;">
+            Filter
+            <span>▾</span>
+          </button>
+        </div>
+
+        <div class="badge-grid" data-toggle-group="dashboard-tabs">
+          <button class="badge active" data-toggle="tab-dashboard">SUMM AGENT</button>
+          <button class="badge" data-toggle="tab-dashboard">SUMM LEADER</button>
+          <button class="badge" data-toggle="tab-dashboard">AGENT YTD · FYP</button>
+          <button class="badge" data-toggle="tab-dashboard">LEADER YTD · FYP</button>
+          <button class="badge" data-toggle="tab-dashboard">AGENT MTD</button>
+          <button class="badge" data-toggle="tab-dashboard">AGENT YTD</button>
+          <button class="badge" data-toggle="tab-dashboard">LEADER MTD</button>
+          <button class="badge" data-toggle="tab-dashboard">LEADER YTD</button>
+          <button class="badge" data-toggle="tab-dashboard">FLC SHEET I</button>
+        </div>
+
+        <div class="chart-panels">
+          <section class="panel">
+            <h2>Weighted APE per Case per Community.</h2>
+            <div class="line-chart">
+              <svg viewBox="0 0 400 220" role="img" aria-label="Line chart">
+                <rect width="400" height="220" fill="#fff" rx="24"></rect>
+                <g stroke="#f0f0f0" stroke-width="1">
+                  <line x1="40" y1="30" x2="40" y2="190"></line>
+                  <line x1="40" y1="190" x2="360" y2="190"></line>
+                  <line x1="90" y1="190" x2="90" y2="50"></line>
+                  <line x1="140" y1="190" x2="140" y2="60"></line>
+                  <line x1="190" y1="190" x2="190" y2="80"></line>
+                  <line x1="240" y1="190" x2="240" y2="40"></line>
+                  <line x1="290" y1="190" x2="290" y2="90"></line>
+                  <line x1="340" y1="190" x2="340" y2="50"></line>
+                </g>
+                <polyline points="40,170 90,120 140,80 190,150 240,60 290,150 340,100" fill="none" stroke="#c40000" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></polyline>
+              </svg>
+            </div>
+            <div class="metric-pair">
+              <div>TOTAL UNIT<strong>75</strong></div>
+              <div>TOTAL Weighted CASE<strong>50</strong></div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <h2>Weighted Case berdasarkan PEC Flag</h2>
+            <div class="donut-chart">
+              <svg viewBox="0 0 260 260" role="img" aria-label="Donut chart">
+                <circle cx="130" cy="130" r="100" fill="none" stroke="#253455" stroke-width="40" stroke-dasharray="470" stroke-dashoffset="70" stroke-linecap="round" opacity="0.2"></circle>
+                <circle cx="130" cy="130" r="100" fill="none" stroke="#33486c" stroke-width="40" stroke-dasharray="470" stroke-dashoffset="80" stroke-linecap="round"></circle>
+                <circle cx="130" cy="130" r="100" fill="none" stroke="#c40000" stroke-width="40" stroke-dasharray="150" stroke-dashoffset="120" stroke-linecap="butt"></circle>
+                <circle cx="130" cy="130" r="70" fill="#fff"></circle>
+                <text x="130" y="120" text-anchor="middle" font-size="22" font-weight="700">Total</text>
+                <text x="130" y="150" text-anchor="middle" font-size="36" font-weight="800">85</text>
+              </svg>
+            </div>
+            <div class="metric-pair">
+              <div>PEC Apprentice<strong>25%</strong></div>
+              <div>PEC Member<strong>75%</strong></div>
+            </div>
+          </section>
+        </div>
+
+        <h3 style="margin:0 0 16px;color:var(--gray-700);">75 results</h3>
+        <div class="unit-list" data-panel="dashboard" data-view="desktop"></div>
+      </main>
+    </div>
+  </div>
+
+  <div class="mobile-only">
+    <div class="mobile-page">
+      <section class="mobile-hero">
+        <div class="mobile-toolbar">
+          <span style="font-size:26px;">☰</span>
+          <div style="display:flex;gap:16px;font-size:18px;">🔍 🔔 👤</div>
+        </div>
+        <h1>Dashboard</h1>
+        <p style="margin:0 0 16px;color:rgba(255,255,255,0.8);max-width:260px;">Monitor Weighted APE and PEC contributions wherever you are.</p>
+        <div class="mobile-tabs" data-toggle-group="mobile-dashboard">
+          <button class="mobile-tab active" data-toggle="mobile">SUMM AGENT</button>
+          <button class="mobile-tab" data-toggle="mobile">SUMM LEADER</button>
+          <button class="mobile-tab" data-toggle="mobile">AGENT YTD</button>
+        </div>
+      </section>
+
+      <main class="mobile-body">
+        <article class="mobile-card" style="margin-bottom:18px;">
+          <header style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+            <h3 style="margin:0;font-size:16px;">Weighted APE per Case per Community.</h3>
+            <span style="font-size:12px;color:var(--gray-500);">75 results</span>
+          </header>
+          <div class="line-chart" style="height:180px;">
+            <svg viewBox="0 0 320 180">
+              <polyline points="20,150 70,110 120,70 170,120 220,60 270,130 310,90" fill="none" stroke="#c40000" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></polyline>
+            </svg>
+          </div>
+          <div class="metric-pair" style="margin-top:0;gap:18px;">
+            <div>Total Unit<strong>75</strong></div>
+            <div>Total Weighted Case<strong>50</strong></div>
+          </div>
+        </article>
+
+        <article class="mobile-card" style="margin-bottom:18px;">
+          <header style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+            <h3 style="margin:0;font-size:16px;">Weighted Case berdasarkan PEC Flag</h3>
+            <div style="font-size:12px;color:var(--gray-500);">PEC Apprentice · PEC Member</div>
+          </header>
+          <div class="donut-chart" style="height:200px;">
+            <svg viewBox="0 0 220 220">
+              <circle cx="110" cy="110" r="80" fill="none" stroke="#33486c" stroke-width="32" stroke-dasharray="400" stroke-dashoffset="80"></circle>
+              <circle cx="110" cy="110" r="80" fill="none" stroke="#c40000" stroke-width="32" stroke-dasharray="140" stroke-dashoffset="120"></circle>
+              <circle cx="110" cy="110" r="55" fill="#fff"></circle>
+              <text x="110" y="110" text-anchor="middle" dominant-baseline="middle" font-size="30" font-weight="800">85</text>
+            </svg>
+          </div>
+        </article>
+
+        <p style="font-weight:600;color:var(--gray-600);">75 results</p>
+        <div class="unit-list" style="gap:14px;">
+          <!-- repeating mobile cards -->
+          <article class="mobile-card" style="padding:18px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+              <span class="unit-card__tag">ASSEMBLE</span>
+              <span style="font-size:12px;color:var(--gray-500);">TOTAL + PRU WORKS</span>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:12px;">
+              <div>
+                <span class="tag-label">Unit Name</span>
+                <p class="value" style="margin:4px 0 0;">SHERLY MARISKA</p>
+              </div>
+              <div>
+                <span class="tag-label">Weighted Case</span>
+                <p class="value" style="margin:4px 0 0;">3</p>
+              </div>
+              <div>
+                <span class="tag-label">Unit Core</span>
+                <p class="value" style="margin:4px 0 0;">02364513</p>
+              </div>
+              <div>
+                <span class="tag-label">Unit Type</span>
+                <p class="value" style="margin:4px 0 0;">AA</p>
+              </div>
+            </div>
+            <div class="status-pill" style="margin-top:12px;text-align:left;">
+              <span>Weighted APE</span>
+              <strong>91,421,649</strong>
+            </div>
+          </article>
+          <article class="mobile-card" style="padding:18px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+              <span class="unit-card__tag">ASSEMBLE</span>
+              <span style="font-size:12px;color:var(--gray-500);">TOTAL + PRU WORKS</span>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:12px;">
+              <div>
+                <span class="tag-label">Unit Name</span>
+                <p class="value" style="margin:4px 0 0;">SHERLY MARISKA</p>
+              </div>
+              <div>
+                <span class="tag-label">Weighted Case</span>
+                <p class="value" style="margin:4px 0 0;">3</p>
+              </div>
+              <div>
+                <span class="tag-label">Unit Core</span>
+                <p class="value" style="margin:4px 0 0;">02364513</p>
+              </div>
+              <div>
+                <span class="tag-label">Unit Type</span>
+                <p class="value" style="margin:4px 0 0;">AA</p>
+              </div>
+            </div>
+            <div class="status-pill" style="margin-top:12px;text-align:left;">
+              <span>Weighted APE</span>
+              <strong>91,421,649</strong>
+            </div>
+          </article>
+          <article class="mobile-card" style="padding:18px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+              <span class="unit-card__tag">ASSEMBLE</span>
+              <span style="font-size:12px;color:var(--gray-500);">TOTAL + PRU WORKS</span>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:12px;">
+              <div>
+                <span class="tag-label">Unit Name</span>
+                <p class="value" style="margin:4px 0 0;">SHERLY MARISKA</p>
+              </div>
+              <div>
+                <span class="tag-label">Weighted Case</span>
+                <p class="value" style="margin:4px 0 0;">3</p>
+              </div>
+              <div>
+                <span class="tag-label">Unit Core</span>
+                <p class="value" style="margin:4px 0 0;">02364513</p>
+              </div>
+              <div>
+                <span class="tag-label">Unit Type</span>
+                <p class="value" style="margin:4px 0 0;">AA</p>
+              </div>
+            </div>
+            <div class="status-pill" style="margin-top:12px;text-align:left;">
+              <span>Weighted APE</span>
+              <strong>91,421,649</strong>
+            </div>
+          </article>
+          <article class="mobile-card" style="padding:18px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+              <span class="unit-card__tag">ASSEMBLE</span>
+              <span style="font-size:12px;color:var(--gray-500);">TOTAL + PRU WORKS</span>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:12px;">
+              <div>
+                <span class="tag-label">Unit Name</span>
+                <p class="value" style="margin:4px 0 0;">SHERLY MARISKA</p>
+              </div>
+              <div>
+                <span class="tag-label">Weighted Case</span>
+                <p class="value" style="margin:4px 0 0;">3</p>
+              </div>
+              <div>
+                <span class="tag-label">Unit Core</span>
+                <p class="value" style="margin:4px 0 0;">02364513</p>
+              </div>
+              <div>
+                <span class="tag-label">Unit Type</span>
+                <p class="value" style="margin:4px 0 0;">AA</p>
+              </div>
+            </div>
+            <div class="status-pill" style="margin-top:12px;text-align:left;">
+              <span>Weighted APE</span>
+              <strong>91,421,649</strong>
+            </div>
+          </article>
+        </div>
+      </main>
+
+      <nav class="mobile-bottom-nav">
+        <div class="bottom-nav-grid">
+          <div class="bottom-item active">🏠<br>Beranda</div>
+          <div class="bottom-item">📰<br>News</div>
+          <div class="scan-fab">📷</div>
+          <div class="bottom-item">🎯<br>Milestone</div>
+          <div class="bottom-item">➕<br>Invite</div>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    const unitList = document.querySelector('[data-unit-list="desktop"]');
+    if (unitList) {
+      const entries = Array.from({length:6}, (_,i) => ({
+        name:'SHERLY MARISKA', status:'A', office:'CA'+(i+1), joint:'2/20/2019', unitCode:'02364513', unitType:'AA', pec:'PEC Apprentice', mentor:'......', totalCase:3, weightedApe:'91,421,649'
+      }));
+      unitList.innerHTML = entries.map(() => `
+        <article class="unit-card">
+          <div>
+            <span class="unit-card__tag">ASSEMBLE</span>
+            <div class="unit-card__meta">
+              <span class="tag-label">Unit Name</span>
+              <span class="value">SHERLY MARISKA</span>
+            </div>
+          </div>
+          <div class="unit-card__meta">
+            <span class="tag-label">Status Agent</span>
+            <span class="value">A</span>
+          </div>
+          <div class="unit-card__meta">
+            <span class="tag-label">Office Code</span>
+            <span class="value">CA1</span>
+          </div>
+          <div class="unit-card__meta">
+            <span class="tag-label">Joint Date</span>
+            <span class="value">2/20/2019</span>
+          </div>
+          <div class="unit-card__meta">
+            <span class="tag-label">Unit Code</span>
+            <span class="value">02364513</span>
+          </div>
+          <div class="unit-card__meta">
+            <span class="tag-label">Unit Type</span>
+            <span class="value">AA</span>
+          </div>
+          <div class="unit-card__meta">
+            <span class="tag-label">PEC Flag</span>
+            <span class="value">PEC Apprentice</span>
+          </div>
+          <div class="unit-card__meta">
+            <span class="tag-label">Mentor/Mentee</span>
+            <span class="value">......</span>
+          </div>
+          <div class="status-pill">
+            <span>Total + PRU Works</span>
+            <strong>91,421,649</strong>
+            <span>Weighted Case 3</span>
+          </div>
+        </article>
+      `).join('');
+    }
+  </script>
+</body>
+</html>

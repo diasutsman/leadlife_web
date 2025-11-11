@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sinkronisasi Data Report · Connect Collaborate</title>
+  <link rel="stylesheet" href="assets/css/base.css">
+</head>
+<body>
+  <div class="desktop-only">
+    <div class="page-shell">
+      <aside class="sidebar">
+        <div class="sidebar__brand">
+          <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=160&q=60" alt="Logo">
+          <h1>CONNECT<br>COLLABORATE</h1>
+        </div>
+        <nav>
+          <a class="nav-link" href="dashboard.html">Dashboard</a>
+          <a class="nav-link active" href="report.html">Sinkronisasi Data Report</a>
+          <a class="nav-link" href="login.html">Logout</a>
+        </nav>
+      </aside>
+
+      <main class="main-area">
+        <header class="top-bar">
+          <div>
+            <button class="icon-button" aria-label="Menu">☰</button>
+            <h1 style="margin:12px 0 0; font-size:28px; color:var(--gray-800);">Sinkronisasi Data Report</h1>
+          </div>
+          <div class="top-bar__actions">
+            <button class="icon-button" aria-label="Search">🔍</button>
+            <button class="icon-button" aria-label="Notifications">🔔</button>
+            <button class="icon-button" aria-label="Profile">👤</button>
+          </div>
+        </header>
+
+        <div class="search-filter">
+          <label class="input-chip" style="gap:8px;">
+            🔎
+            <input type="text" placeholder="Search by keyword" data-list-filter="#report-table tbody" style="border:none;outline:none;font:inherit;width:100%;">
+          </label>
+          <button class="select-chip" style="border:none;cursor:pointer;">
+            <span>Sept 02 - Sept 30</span>
+            <span>▾</span>
+          </button>
+        </div>
+
+        <div class="badge-grid" data-toggle-group="report-tabs">
+          <button class="badge active" data-toggle="report">SUMM AGENT</button>
+          <button class="badge" data-toggle="report">SUMM LEADER</button>
+          <button class="badge" data-toggle="report">AGENT YTD · FYP</button>
+          <button class="badge" data-toggle="report">LEADER YTD · FYP</button>
+          <button class="badge" data-toggle="report">AGENT MTD</button>
+          <button class="badge" data-toggle="report">AGENT YTD</button>
+          <button class="badge" data-toggle="report">LEADER MTD</button>
+          <button class="badge" data-toggle="report">LEADER YTD</button>
+          <button class="badge" data-toggle="report">FLC SHEET I</button>
+        </div>
+
+        <section class="table-wrapper">
+          <header style="display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px;flex-wrap:wrap;">
+            <div>
+              <p style="margin:0;font-weight:700;color:var(--gray-800);">PRODUCTION REPORT AGENCY YTD · Based on Leader</p>
+              <small style="color:var(--gray-600);">Instant overview of key production metrics</small>
+            </div>
+            <button class="select-chip" style="border:none;cursor:pointer;">Sept 02 - Sept 30 ▾</button>
+          </header>
+          <div style="overflow:auto;">
+            <table id="report-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>UNIT CODE</th>
+                  <th>AGENT NAME</th>
+                  <th>UNIT TYPE</th>
+                  <th>COMMUNITY</th>
+                  <th>TOTAL + PRU WORKS MTD</th>
+                  <th>TOTAL + PRU WORKS YTD</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="mobile-only">
+    <div class="mobile-page">
+      <section class="mobile-hero">
+        <div class="mobile-toolbar">
+          <span style="font-size:26px;">☰</span>
+          <div style="display:flex;gap:16px;font-size:18px;">🔍 🔔 👤</div>
+        </div>
+        <h1>Sinkronisasi<br>Data Report</h1>
+        <p style="margin:0;color:rgba(255,255,255,0.85);max-width:260px;">Pantau laporan produksi lengkap dengan filter tanggal langsung dari perangkat genggam.</p>
+        <div class="mobile-tabs" data-toggle-group="mobile-report">
+          <button class="mobile-tab active" data-toggle="report">SUMM AGENT</button>
+          <button class="mobile-tab" data-toggle="report">SUMM LEADER</button>
+          <button class="mobile-tab" data-toggle="report">AGENT YTD</button>
+        </div>
+      </section>
+
+      <main class="mobile-body" style="padding-bottom:140px;">
+        <article class="mobile-card" style="margin-bottom:18px;">
+          <label class="select-chip" style="width:100%;justify-content:space-between;">Sept 02 - Sept 30 <span>▾</span></label>
+          <div style="margin-top:18px;display:flex;flex-direction:column;gap:14px;">
+            <article class="mobile-card" style="padding:16px;border-radius:22px;background:var(--gray-100);box-shadow:none;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="unit-card__tag">TOTAL + PRU WORKS</span>
+                <button class="icon-button" style="width:32px;height:32px;box-shadow:none;background:var(--white);">⟳</button>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(2, minmax(0,1fr));gap:12px;margin-top:12px;font-size:13px;color:var(--gray-600);">
+                <div><strong style="display:block;font-size:18px;color:var(--gray-900);">MTD</strong> Weighted Case 3<br>Weighted APE 91,421,649</div>
+                <div><strong style="display:block;font-size:18px;color:var(--gray-900);">YTD</strong> Weighted Case 3<br>Weighted APE 91,421,649</div>
+              </div>
+            </article>
+          </div>
+        </article>
+
+        <div class="unit-list" style="gap:12px;">
+          <article class="mobile-card" style="padding:18px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="unit-card__tag">ASSEMBLE</span>
+              <button class="icon-button" style="width:34px;height:34px;box-shadow:none;">⌄</button>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px;">
+              <div>
+                <span class="tag-label">Unit Name</span>
+                <p class="value" style="margin:4px 0 0;">SHERLY MARISKA</p>
+              </div>
+              <div>
+                <span class="tag-label">Unit Core</span>
+                <p class="value" style="margin:4px 0 0;">02364513</p>
+              </div>
+              <div>
+                <span class="tag-label">Unit Type</span>
+                <p class="value" style="margin:4px 0 0;">AA</p>
+              </div>
+              <div>
+                <span class="tag-label">Weighted Case</span>
+                <p class="value" style="margin:4px 0 0;">3</p>
+              </div>
+            </div>
+            <div class="status-pill" style="margin-top:10px;text-align:left;">
+              <span>Weighted APE</span>
+              <strong>91,421,649</strong>
+            </div>
+          </article>
+          <article class="mobile-card" style="padding:18px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="unit-card__tag">ASSEMBLE</span>
+              <button class="icon-button" style="width:34px;height:34px;box-shadow:none;">⌄</button>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px;">
+              <div>
+                <span class="tag-label">Unit Name</span>
+                <p class="value" style="margin:4px 0 0;">SHERLY MARISKA</p>
+              </div>
+              <div>
+                <span class="tag-label">Unit Core</span>
+                <p class="value" style="margin:4px 0 0;">02364513</p>
+              </div>
+              <div>
+                <span class="tag-label">Unit Type</span>
+                <p class="value" style="margin:4px 0 0;">AA</p>
+              </div>
+              <div>
+                <span class="tag-label">Weighted Case</span>
+                <p class="value" style="margin:4px 0 0;">3</p>
+              </div>
+            </div>
+            <div class="status-pill" style="margin-top:10px;text-align:left;">
+              <span>Weighted APE</span>
+              <strong>91,421,649</strong>
+            </div>
+          </article>
+          <article class="mobile-card" style="padding:18px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="unit-card__tag">ASSEMBLE</span>
+              <button class="icon-button" style="width:34px;height:34px;box-shadow:none;">⌄</button>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px;">
+              <div>
+                <span class="tag-label">Unit Name</span>
+                <p class="value" style="margin:4px 0 0;">SHERLY MARISKA</p>
+              </div>
+              <div>
+                <span class="tag-label">Unit Core</span>
+                <p class="value" style="margin:4px 0 0;">02364513</p>
+              </div>
+              <div>
+                <span class="tag-label">Unit Type</span>
+                <p class="value" style="margin:4px 0 0;">AA</p>
+              </div>
+              <div>
+                <span class="tag-label">Weighted Case</span>
+                <p class="value" style="margin:4px 0 0;">3</p>
+              </div>
+            </div>
+            <div class="status-pill" style="margin-top:10px;text-align:left;">
+              <span>Weighted APE</span>
+              <strong>91,421,649</strong>
+            </div>
+          </article>
+        </div>
+      </main>
+
+      <nav class="mobile-bottom-nav">
+        <div class="bottom-nav-grid">
+          <div class="bottom-item active">🏠<br>Beranda</div>
+          <div class="bottom-item">📰<br>News</div>
+          <div class="scan-fab">📷</div>
+          <div class="bottom-item">🎯<br>Milestone</div>
+          <div class="bottom-item">➕<br>Invite</div>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    const tbody = document.querySelector('#report-table tbody');
+    if (tbody) {
+      const rows = Array.from({length:16}, (_,i) => `
+        <tr>
+          <td>${i+1}</td>
+          <td>#ADFS45</td>
+          <td>Alesha Simanjunta</td>
+          <td>#ADFS45</td>
+          <td>BEYOND</td>
+          <td><strong>3</strong><br><small>Weighted Case</small></td>
+          <td><strong>91,421,649</strong><br><small>Weighted APE</small></td>
+        </tr>
+      `).join('');
+      tbody.innerHTML = rows;
+    }
+  </script>
+</body>
+</html>
