@@ -1,4 +1,10 @@
 const ready = () => {
+  document.querySelectorAll('[data-logout]').forEach(link => {
+    link.addEventListener('click', () => {
+      localStorage.removeItem('cc-authenticated');
+    });
+  });
+
   document.querySelectorAll('[data-toggle-group]').forEach(group => {
     group.addEventListener('click', event => {
       const btn = event.target.closest('[data-toggle]');

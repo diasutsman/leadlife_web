@@ -218,6 +218,7 @@
 			document.querySelectorAll("[data-login-form]").forEach((form) => {
 				form.addEventListener("submit", (event) => {
 					event.preventDefault();
+					localStorage.setItem("cc-authenticated", "true");
 					window.location.href = "dashboard.html";
 				});
 			});
