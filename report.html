@@ -1,231 +1,647 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sinkronisasi Data Report · Connect Collaborate</title>
-  <link rel="stylesheet" href="assets/css/base.css">
-</head>
-<body>
-  <div class="desktop-only">
-    <div class="page-shell">
-      <aside class="sidebar">
-        <div class="sidebar__brand">
-          <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=160&q=60" alt="Logo">
-          <h1>CONNECT<br>COLLABORATE</h1>
-        </div>
-        <nav>
-          <a class="nav-link" href="dashboard.html">Dashboard</a>
-          <a class="nav-link active" href="report.html">Sinkronisasi Data Report</a>
-          <a class="nav-link" href="login.html">Logout</a>
-        </nav>
-      </aside>
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Sinkronisasi Data Report · Connect Collaborate</title>
+		<link rel="stylesheet" href="assets/css/base.css" />
+	</head>
+	<body>
+		<div class="desktop-only">
+			<div class="page-shell">
+				<aside class="sidebar">
+					<div class="sidebar__brand">
+						<img
+							src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=160&q=60"
+							alt="Logo"
+						/>
+						<h1>CONNECT<br />COLLABORATE</h1>
+					</div>
+					<nav>
+						<a class="nav-link" href="dashboard.html">Dashboard</a>
+						<a class="nav-link active" href="report.html"
+							>Sinkronisasi Data Report</a
+						>
+						<a class="nav-link" href="login.html">Logout</a>
+					</nav>
+				</aside>
 
-      <main class="main-area">
-        <header class="top-bar">
-          <div>
-            <button class="icon-button" aria-label="Menu">☰</button>
-            <h1 style="margin:12px 0 0; font-size:28px; color:var(--gray-800);">Sinkronisasi Data Report</h1>
-          </div>
-          <div class="top-bar__actions">
-            <button class="icon-button" aria-label="Search">🔍</button>
-            <button class="icon-button" aria-label="Notifications">🔔</button>
-            <button class="icon-button" aria-label="Profile">👤</button>
-          </div>
-        </header>
+				<main class="main-area">
+					<header class="top-bar">
+						<div>
+							<button class="icon-button" aria-label="Menu">☰</button>
+							<h1
+								style="
+									margin: 12px 0 0;
+									font-size: 28px;
+									color: var(--gray-800);
+								"
+							>
+								Sinkronisasi Data Report
+							</h1>
+						</div>
+						<div class="top-bar__actions">
+							<button class="icon-button" aria-label="Search">🔍</button>
+							<button class="icon-button" aria-label="Notifications">🔔</button>
+							<button class="icon-button" aria-label="Profile">👤</button>
+						</div>
+					</header>
 
-        <div class="search-filter">
-          <label class="input-chip" style="gap:8px;">
-            🔎
-            <input type="text" placeholder="Search by keyword" data-list-filter="#report-table tbody" style="border:none;outline:none;font:inherit;width:100%;">
-          </label>
-          <button class="select-chip" style="border:none;cursor:pointer;">
-            <span>Sept 02 - Sept 30</span>
-            <span>▾</span>
-          </button>
-        </div>
+					<div class="search-filter">
+						<label class="input-chip" style="gap: 8px">
+							🔎
+							<input
+								type="text"
+								placeholder="Search by keyword"
+								data-list-filter="#report-table tbody"
+								style="border: none; outline: none; font: inherit; width: 100%"
+							/>
+						</label>
+						<button class="select-chip" style="border: none; cursor: pointer">
+							<span>Sept 02 - Sept 30</span>
+							<span>▾</span>
+						</button>
+					</div>
 
-        <div class="badge-grid" data-toggle-group="report-tabs">
-          <button class="badge active" data-toggle="report">SUMM AGENT</button>
-          <button class="badge" data-toggle="report">SUMM LEADER</button>
-          <button class="badge" data-toggle="report">AGENT YTD · FYP</button>
-          <button class="badge" data-toggle="report">LEADER YTD · FYP</button>
-          <button class="badge" data-toggle="report">AGENT MTD</button>
-          <button class="badge" data-toggle="report">AGENT YTD</button>
-          <button class="badge" data-toggle="report">LEADER MTD</button>
-          <button class="badge" data-toggle="report">LEADER YTD</button>
-          <button class="badge" data-toggle="report">FLC SHEET I</button>
-        </div>
+					<div class="badge-grid" data-toggle-group="report-tabs">
+						<button class="badge active" data-toggle="report">
+							SUMM AGENT
+						</button>
+						<button class="badge" data-toggle="report">SUMM LEADER</button>
+						<button class="badge" data-toggle="report">AGENT YTD · FYP</button>
+						<button class="badge" data-toggle="report">LEADER YTD · FYP</button>
+						<button class="badge" data-toggle="report">AGENT MTD</button>
+						<button class="badge" data-toggle="report">AGENT YTD</button>
+						<button class="badge" data-toggle="report">LEADER MTD</button>
+						<button class="badge" data-toggle="report">LEADER YTD</button>
+						<button class="badge" data-toggle="report">FLC SHEET I</button>
+					</div>
 
-        <section class="table-wrapper">
-          <header style="display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px;flex-wrap:wrap;">
-            <div>
-              <p style="margin:0;font-weight:700;color:var(--gray-800);">PRODUCTION REPORT AGENCY YTD · Based on Leader</p>
-              <small style="color:var(--gray-600);">Instant overview of key production metrics</small>
-            </div>
-            <button class="select-chip" style="border:none;cursor:pointer;">Sept 02 - Sept 30 ▾</button>
-          </header>
-          <div style="overflow:auto;">
-            <table id="report-table">
-              <thead>
-                <tr>
-                  <th>#</th>
-                  <th>UNIT CODE</th>
-                  <th>AGENT NAME</th>
-                  <th>UNIT TYPE</th>
-                  <th>COMMUNITY</th>
-                  <th>TOTAL + PRU WORKS MTD</th>
-                  <th>TOTAL + PRU WORKS YTD</th>
-                </tr>
-              </thead>
-              <tbody></tbody>
-            </table>
-          </div>
-        </section>
-      </main>
-    </div>
-  </div>
+					<section class="table-wrapper">
+						<header
+							style="
+								display: flex;
+								align-items: center;
+								justify-content: space-between;
+								gap: 16px;
+								margin-bottom: 18px;
+								flex-wrap: wrap;
+							"
+						>
+							<div>
+								<p style="margin: 0; font-weight: 700; color: var(--gray-800)">
+									PRODUCTION REPORT AGENCY YTD · Based on Leader
+								</p>
+								<small style="color: var(--gray-600)"
+									>Instant overview of key production metrics</small
+								>
+							</div>
+							<button class="select-chip" style="border: none; cursor: pointer">
+								Sept 02 - Sept 30 ▾
+							</button>
+						</header>
+						<div style="overflow: auto">
+							<table id="report-table">
+								<thead>
+									<tr>
+										<th>#</th>
+										<th>UNIT CODE</th>
+										<th>AGENT NAME</th>
+										<th>UNIT TYPE</th>
+										<th>COMMUNITY</th>
+										<th>TOTAL + PRU WORKS MTD</th>
+										<th>TOTAL + PRU WORKS YTD</th>
+									</tr>
+								</thead>
+								<tbody></tbody>
+							</table>
+						</div>
+					</section>
+				</main>
+			</div>
+		</div>
 
-  <div class="mobile-only">
-    <div class="mobile-page">
-      <section class="mobile-hero">
-        <div class="mobile-toolbar">
-          <span style="font-size:26px;">☰</span>
-          <div style="display:flex;gap:16px;font-size:18px;">🔍 🔔 👤</div>
-        </div>
-        <h1>Sinkronisasi<br>Data Report</h1>
-        <p style="margin:0;color:rgba(255,255,255,0.85);max-width:260px;">Pantau laporan produksi lengkap dengan filter tanggal langsung dari perangkat genggam.</p>
-        <div class="mobile-tabs" data-toggle-group="mobile-report">
-          <button class="mobile-tab active" data-toggle="report">SUMM AGENT</button>
-          <button class="mobile-tab" data-toggle="report">SUMM LEADER</button>
-          <button class="mobile-tab" data-toggle="report">AGENT YTD</button>
-        </div>
-      </section>
+		<div class="mobile-only">
+			<div
+				class="mobile-drawer__scrim"
+				data-mobile-scrim
+				aria-hidden="true"
+			></div>
+			<aside class="mobile-drawer" data-mobile-drawer aria-hidden="true">
+				<div class="drawer-brand">
+					<div class="drawer-brand__logo">
+						<img
+							src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=160&q=60"
+							alt="Connect Collaborate"
+						/>
+					</div>
+					<div class="drawer-brand__text">
+						<strong>CONNECT</strong>
+						<span>COLLABORATE</span>
+					</div>
+					<button
+						class="mobile-drawer__close"
+						type="button"
+						aria-label="Close menu"
+						data-mobile-drawer-close
+					>
+						&times;
+					</button>
+				</div>
+				<nav class="drawer-nav">
+					<a class="drawer-nav__item active" href="dashboard.html">
+						<span class="drawer-nav__icon">👤</span>
+						Dashboard
+					</a>
+					<a class="drawer-nav__item" href="report.html">
+						<span class="drawer-nav__icon">📄</span>
+						Sinkronisasi Data Report
+					</a>
+					<a class="drawer-nav__item" href="login.html">
+						<span class="drawer-nav__icon">↩</span>
+						Logout
+					</a>
+				</nav>
+			</aside>
+			<div class="mobile-page">
+				<section class="mobile-hero">
+					<div class="mobile-toolbar" data-mobile-toolbar>
+						<button
+							class="mobile-menu-toggle"
+							type="button"
+							aria-label="Open menu"
+							data-mobile-menu-toggle
+						>
+							<svg
+								width="31"
+								height="31"
+								viewBox="0 0 31 31"
+								fill="none"
+								xmlns="http://www.w3.org/2000/svg"
+							>
+								<path
+									d="M3.875 7.75L27.125 7.75M3.875 15.5L27.125 15.5M3.875 23.25L27.125 23.25"
+									stroke="white"
+									stroke-width="2.5"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+								/>
+							</svg>
+						</button>
+						<div style="display: flex; gap: 16px; font-size: 18px">
+							<svg
+								width="23"
+								height="23"
+								viewBox="0 0 23 23"
+								fill="none"
+								xmlns="http://www.w3.org/2000/svg"
+							>
+								<path
+									d="M18.7833 20.125L12.7458 14.0875C12.2667 14.4708 11.7156 14.7743 11.0927 14.9979C10.4698 15.2215 9.80694 15.3333 9.10417 15.3333C7.36319 15.3333 5.88992 14.7302 4.68433 13.524C3.47875 12.3178 2.87564 10.8445 2.875 9.10417C2.87436 7.36383 3.47747 5.89056 4.68433 4.68433C5.89119 3.47811 7.36447 2.875 9.10417 2.875C10.8439 2.875 12.3175 3.47811 13.525 4.68433C14.7325 5.89056 15.3353 7.36383 15.3333 9.10417C15.3333 9.80694 15.2215 10.4698 14.9979 11.0927C14.7743 11.7156 14.4708 12.2667 14.0875 12.7458L20.125 18.7833L18.7833 20.125ZM9.10417 13.4167C10.3021 13.4167 11.3205 12.9976 12.1593 12.1593C12.9982 11.3211 13.4173 10.3027 13.4167 9.10417C13.416 7.90561 12.9969 6.88754 12.1593 6.04996C11.3218 5.21238 10.3034 4.79294 9.10417 4.79167C7.90497 4.79039 6.8869 5.20982 6.04996 6.04996C5.21301 6.8901 4.79358 7.90817 4.79167 9.10417C4.78975 10.3002 5.20918 11.3186 6.04996 12.1593C6.89074 13.0001 7.90881 13.4192 9.10417 13.4167Z"
+									fill="white"
+								/>
+							</svg>
 
-      <main class="mobile-body" style="padding-bottom:140px;">
-        <article class="mobile-card" style="margin-bottom:18px;">
-          <label class="select-chip" style="width:100%;justify-content:space-between;">Sept 02 - Sept 30 <span>▾</span></label>
-          <div style="margin-top:18px;display:flex;flex-direction:column;gap:14px;">
-            <article class="mobile-card" style="padding:16px;border-radius:22px;background:var(--gray-100);box-shadow:none;">
-              <div style="display:flex;justify-content:space-between;align-items:center;">
-                <span class="unit-card__tag">TOTAL + PRU WORKS</span>
-                <button class="icon-button" style="width:32px;height:32px;box-shadow:none;background:var(--white);">⟳</button>
-              </div>
-              <div style="display:grid;grid-template-columns:repeat(2, minmax(0,1fr));gap:12px;margin-top:12px;font-size:13px;color:var(--gray-600);">
-                <div><strong style="display:block;font-size:18px;color:var(--gray-900);">MTD</strong> Weighted Case 3<br>Weighted APE 91,421,649</div>
-                <div><strong style="display:block;font-size:18px;color:var(--gray-900);">YTD</strong> Weighted Case 3<br>Weighted APE 91,421,649</div>
-              </div>
-            </article>
-          </div>
-        </article>
+							<svg
+								width="21"
+								height="21"
+								viewBox="0 0 21 21"
+								fill="none"
+								xmlns="http://www.w3.org/2000/svg"
+							>
+								<path
+									d="M18.0501 13.999C17.982 13.917 17.9151 13.835 17.8495 13.7558C16.9472 12.6644 16.4012 12.0057 16.4012 8.91598C16.4012 7.31637 16.0186 6.00387 15.2643 5.01949C14.7081 4.29228 13.9563 3.74063 12.9654 3.33293C12.9526 3.32584 12.9412 3.31653 12.9317 3.30545C12.5753 2.11189 11.5999 1.3125 10.4999 1.3125C9.39987 1.3125 8.42493 2.11189 8.0685 3.30422C8.05899 3.31489 8.04776 3.3239 8.03528 3.33088C5.72282 4.28285 4.59899 6.10928 4.59899 8.91475C4.59899 12.0057 4.05389 12.6644 3.15073 13.7546C3.0851 13.8338 3.01825 13.9141 2.95016 13.9978C2.77429 14.2099 2.66286 14.468 2.62906 14.7414C2.59526 15.0149 2.6405 15.2923 2.75944 15.5408C3.01251 16.074 3.55186 16.405 4.16751 16.405H16.8368C17.4496 16.405 17.9853 16.0744 18.2391 15.5437C18.3586 15.2951 18.4043 15.0175 18.3708 14.7437C18.3372 14.4699 18.226 14.2115 18.0501 13.999ZM10.4999 19.6875C11.0926 19.687 11.6741 19.5261 12.1828 19.2219C12.6914 18.9177 13.1083 18.4815 13.389 17.9595C13.4023 17.9345 13.4088 17.9065 13.408 17.8782C13.4072 17.8499 13.3991 17.8223 13.3845 17.7981C13.3699 17.7739 13.3493 17.7538 13.3246 17.7399C13.3 17.726 13.2722 17.7187 13.2439 17.7188H7.75678C7.72845 17.7187 7.70058 17.7259 7.67588 17.7398C7.65117 17.7536 7.63048 17.7737 7.61582 17.7979C7.60116 17.8222 7.59303 17.8498 7.59221 17.8781C7.5914 17.9064 7.59793 17.9345 7.61118 17.9595C7.89194 18.4814 8.30871 18.9176 8.81729 19.2218C9.32586 19.526 9.90729 19.6869 10.4999 19.6875Z"
+									fill="white"
+								/>
+							</svg>
+							<svg
+								width="21"
+								height="21"
+								viewBox="0 0 21 21"
+								fill="none"
+								xmlns="http://www.w3.org/2000/svg"
+							>
+								<path
+									fill-rule="evenodd"
+									clip-rule="evenodd"
+									d="M10.5 3.5C9.27567 3.49978 8.07269 3.82068 7.01114 4.43068C5.94958 5.04067 5.06658 5.91843 4.45027 6.97634C3.83397 8.03424 3.50591 9.23529 3.49884 10.4596C3.49178 11.6839 3.80595 12.8887 4.41001 13.9536C4.81829 13.423 5.34314 12.9934 5.94396 12.698C6.54478 12.4026 7.20549 12.2493 7.87501 12.25H13.125C13.7945 12.2493 14.4552 12.4026 15.0561 12.698C15.6569 12.9934 16.1817 13.423 16.59 13.9536C17.1941 12.8887 17.5082 11.6839 17.5012 10.4596C17.4941 9.23529 17.1661 8.03424 16.5497 6.97634C15.9334 5.91843 15.0504 5.04067 13.9889 4.43068C12.9273 3.82068 11.7243 3.49978 10.5 3.5ZM17.4501 15.8165C18.62 14.2913 19.2528 12.4222 19.25 10.5C19.25 5.66738 15.3326 1.75 10.5 1.75C5.66739 1.75 1.75001 5.66738 1.75001 10.5C1.74712 12.4222 2.37993 14.2914 3.54989 15.8165L3.54551 15.8323L3.85613 16.1936C4.67678 17.1531 5.69572 17.9232 6.84271 18.4508C7.98971 18.9785 9.23747 19.2511 10.5 19.25C12.2739 19.2533 14.0065 18.7144 15.4656 17.7056C16.0877 17.2758 16.6518 16.7676 17.1439 16.1936L17.4545 15.8323L17.4501 15.8165ZM10.5 5.25C9.80382 5.25 9.13614 5.52656 8.64385 6.01885C8.15157 6.51113 7.87501 7.17881 7.87501 7.875C7.87501 8.57119 8.15157 9.23887 8.64385 9.73116C9.13614 10.2234 9.80382 10.5 10.5 10.5C11.1962 10.5 11.8639 10.2234 12.3562 9.73116C12.8484 9.23887 13.125 8.57119 13.125 7.875C13.125 7.17881 12.8484 6.51113 12.3562 6.01885C11.8639 5.52656 11.1962 5.25 10.5 5.25Z"
+									fill="white"
+								/>
+							</svg>
+						</div>
+					</div>
+					<div style="position: relative; width: 100%; height: 100%">
+						<img
+							src="assets/img/bg-mobile-dashboard.png"
+							alt="Background"
+							style="
+								position: relative;
+								inset: 0;
+								width: 100%;
+								height: 100%;
+								object-fit: contain;
+								object-position: top;
+								z-index: 0;
+							"
+						/>
+						<h1
+							style="
+								position: absolute;
+								/* 
+							top: 50%;
+							left: 50%;
+							transform: translate(-50%, -50%);
+							z-index: 1;
+							margin: 0;
+							color: white; */
+								top: 32px;
+								left: 32px;
+							"
+						>
+							Sinkronisasi 
+Data Report
+						</h1>
+					</div>
+					<div class="mobile-tabs-shell">
+						<div class="mobile-tabs" data-toggle-group="mobile-dashboard">
+							<button class="mobile-tab active" data-toggle="mobile">
+								<img src="assets/icons/summ_agent.svg" alt="SUMM AGENT" />
 
-        <div class="unit-list" style="gap:12px;">
-          <article class="mobile-card" style="padding:18px;">
-            <div style="display:flex;justify-content:space-between;align-items:center;">
-              <span class="unit-card__tag">ASSEMBLE</span>
-              <button class="icon-button" style="width:34px;height:34px;box-shadow:none;">⌄</button>
-            </div>
-            <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px;">
-              <div>
-                <span class="tag-label">Unit Name</span>
-                <p class="value" style="margin:4px 0 0;">SHERLY MARISKA</p>
-              </div>
-              <div>
-                <span class="tag-label">Unit Core</span>
-                <p class="value" style="margin:4px 0 0;">02364513</p>
-              </div>
-              <div>
-                <span class="tag-label">Unit Type</span>
-                <p class="value" style="margin:4px 0 0;">AA</p>
-              </div>
-              <div>
-                <span class="tag-label">Weighted Case</span>
-                <p class="value" style="margin:4px 0 0;">3</p>
-              </div>
-            </div>
-            <div class="status-pill" style="margin-top:10px;text-align:left;">
-              <span>Weighted APE</span>
-              <strong>91,421,649</strong>
-            </div>
-          </article>
-          <article class="mobile-card" style="padding:18px;">
-            <div style="display:flex;justify-content:space-between;align-items:center;">
-              <span class="unit-card__tag">ASSEMBLE</span>
-              <button class="icon-button" style="width:34px;height:34px;box-shadow:none;">⌄</button>
-            </div>
-            <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px;">
-              <div>
-                <span class="tag-label">Unit Name</span>
-                <p class="value" style="margin:4px 0 0;">SHERLY MARISKA</p>
-              </div>
-              <div>
-                <span class="tag-label">Unit Core</span>
-                <p class="value" style="margin:4px 0 0;">02364513</p>
-              </div>
-              <div>
-                <span class="tag-label">Unit Type</span>
-                <p class="value" style="margin:4px 0 0;">AA</p>
-              </div>
-              <div>
-                <span class="tag-label">Weighted Case</span>
-                <p class="value" style="margin:4px 0 0;">3</p>
-              </div>
-            </div>
-            <div class="status-pill" style="margin-top:10px;text-align:left;">
-              <span>Weighted APE</span>
-              <strong>91,421,649</strong>
-            </div>
-          </article>
-          <article class="mobile-card" style="padding:18px;">
-            <div style="display:flex;justify-content:space-between;align-items:center;">
-              <span class="unit-card__tag">ASSEMBLE</span>
-              <button class="icon-button" style="width:34px;height:34px;box-shadow:none;">⌄</button>
-            </div>
-            <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px;">
-              <div>
-                <span class="tag-label">Unit Name</span>
-                <p class="value" style="margin:4px 0 0;">SHERLY MARISKA</p>
-              </div>
-              <div>
-                <span class="tag-label">Unit Core</span>
-                <p class="value" style="margin:4px 0 0;">02364513</p>
-              </div>
-              <div>
-                <span class="tag-label">Unit Type</span>
-                <p class="value" style="margin:4px 0 0;">AA</p>
-              </div>
-              <div>
-                <span class="tag-label">Weighted Case</span>
-                <p class="value" style="margin:4px 0 0;">3</p>
-              </div>
-            </div>
-            <div class="status-pill" style="margin-top:10px;text-align:left;">
-              <span>Weighted APE</span>
-              <strong>91,421,649</strong>
-            </div>
-          </article>
-        </div>
-      </main>
+								SUMM AGENT
+							</button>
+							<button class="mobile-tab" data-toggle="mobile">
+								<img src="assets/icons/summ_leader.svg" alt="SUMM AGENT" />
 
-      <nav class="mobile-bottom-nav">
-        <div class="bottom-nav-grid">
-          <div class="bottom-item active">🏠<br>Beranda</div>
-          <div class="bottom-item">📰<br>News</div>
-          <div class="scan-fab">📷</div>
-          <div class="bottom-item">🎯<br>Milestone</div>
-          <div class="bottom-item">➕<br>Invite</div>
-        </div>
-      </nav>
-    </div>
-  </div>
+								SUMM LEADER
+							</button>
+							<button class="mobile-tab" data-toggle="mobile">
+								<img src="assets/icons/agent_ytd_fyp.svg" alt="AGENT YTD" />
 
-  <script src="assets/js/main.js"></script>
-  <script>
-    const tbody = document.querySelector('#report-table tbody');
-    if (tbody) {
-      const rows = Array.from({length:16}, (_,i) => `
+								AGENT YTD - FYP
+							</button>
+							<button class="mobile-tab" data-toggle="mobile">
+								<img src="assets/icons/leader_ytd_fyp.svg" alt="AGENT YTD" />
+
+								LEADER YTD - FYP
+							</button>
+							<button class="mobile-tab" data-toggle="mobile">
+								<img src="assets/icons/agent_mtd.svg" alt="AGENT YTD" />
+
+								AGENT MTD
+							</button>
+							<button class="mobile-tab" data-toggle="mobile">
+								<img src="assets/icons/agent_ytd.svg" alt="AGENT YTD" />
+
+								AGENT YTD
+							</button>
+							<button class="mobile-tab" data-toggle="mobile">
+								<img src="assets/icons/leader_mtd.svg" alt="AGENT YTD" />
+
+								LEADER MTD
+							</button>
+							<button class="mobile-tab" data-toggle="mobile">
+								<img src="assets/icons/leader_ytd.svg" alt="AGENT YTD" />
+
+								LEADER YTD
+							</button>
+							<button class="mobile-tab" data-toggle="mobile">
+								<img src="assets/icons/flc_sheet_1.svg" alt="AGENT YTD" />
+
+								FLC SHEET 1
+							</button>
+						</div>
+					</div>
+				</section>
+
+				<main class="mobile-body" style="padding-bottom: 140px">
+					<article class="mobile-card" style="margin-bottom: 18px">
+						<label
+							class="select-chip"
+							style="width: 100%; justify-content: space-between"
+							>Sept 02 - Sept 30 <span>▾</span></label
+						>
+						<div
+							style="
+								margin-top: 18px;
+								display: flex;
+								flex-direction: column;
+								gap: 14px;
+							"
+						>
+							<article
+								class="mobile-card"
+								style="
+									padding: 16px;
+									border-radius: 22px;
+									background: var(--gray-100);
+									box-shadow: none;
+								"
+							>
+								<div
+									style="
+										display: flex;
+										justify-content: space-between;
+										align-items: center;
+									"
+								>
+									<span class="unit-card__tag">TOTAL + PRU WORKS</span>
+									<button
+										class="icon-button"
+										style="
+											width: 32px;
+											height: 32px;
+											box-shadow: none;
+											background: var(--white);
+										"
+									>
+										⟳
+									</button>
+								</div>
+								<div
+									style="
+										display: grid;
+										grid-template-columns: repeat(2, minmax(0, 1fr));
+										gap: 12px;
+										margin-top: 12px;
+										font-size: 13px;
+										color: var(--gray-600);
+									"
+								>
+									<div>
+										<strong
+											style="
+												display: block;
+												font-size: 18px;
+												color: var(--gray-900);
+											"
+											>MTD</strong
+										>
+										Weighted Case 3<br />Weighted APE 91,421,649
+									</div>
+									<div>
+										<strong
+											style="
+												display: block;
+												font-size: 18px;
+												color: var(--gray-900);
+											"
+											>YTD</strong
+										>
+										Weighted Case 3<br />Weighted APE 91,421,649
+									</div>
+								</div>
+							</article>
+						</div>
+					</article>
+
+					<div class="unit-list" style="gap: 12px">
+						<article class="mobile-card" style="padding: 18px">
+							<div
+								style="
+									display: flex;
+									justify-content: space-between;
+									align-items: center;
+								"
+							>
+								<span class="unit-card__tag">ASSEMBLE</span>
+								<button
+									class="icon-button"
+									style="width: 34px; height: 34px; box-shadow: none"
+								>
+									⌄
+								</button>
+							</div>
+							<div
+								style="
+									display: grid;
+									grid-template-columns: repeat(2, minmax(0, 1fr));
+									gap: 12px;
+									margin-top: 12px;
+								"
+							>
+								<div>
+									<span class="tag-label">Unit Name</span>
+									<p class="value" style="margin: 4px 0 0">SHERLY MARISKA</p>
+								</div>
+								<div>
+									<span class="tag-label">Unit Core</span>
+									<p class="value" style="margin: 4px 0 0">02364513</p>
+								</div>
+								<div>
+									<span class="tag-label">Unit Type</span>
+									<p class="value" style="margin: 4px 0 0">AA</p>
+								</div>
+								<div>
+									<span class="tag-label">Weighted Case</span>
+									<p class="value" style="margin: 4px 0 0">3</p>
+								</div>
+							</div>
+							<div
+								class="status-pill"
+								style="margin-top: 10px; text-align: left"
+							>
+								<span>Weighted APE</span>
+								<strong>91,421,649</strong>
+							</div>
+						</article>
+						<article class="mobile-card" style="padding: 18px">
+							<div
+								style="
+									display: flex;
+									justify-content: space-between;
+									align-items: center;
+								"
+							>
+								<span class="unit-card__tag">ASSEMBLE</span>
+								<button
+									class="icon-button"
+									style="width: 34px; height: 34px; box-shadow: none"
+								>
+									⌄
+								</button>
+							</div>
+							<div
+								style="
+									display: grid;
+									grid-template-columns: repeat(2, minmax(0, 1fr));
+									gap: 12px;
+									margin-top: 12px;
+								"
+							>
+								<div>
+									<span class="tag-label">Unit Name</span>
+									<p class="value" style="margin: 4px 0 0">SHERLY MARISKA</p>
+								</div>
+								<div>
+									<span class="tag-label">Unit Core</span>
+									<p class="value" style="margin: 4px 0 0">02364513</p>
+								</div>
+								<div>
+									<span class="tag-label">Unit Type</span>
+									<p class="value" style="margin: 4px 0 0">AA</p>
+								</div>
+								<div>
+									<span class="tag-label">Weighted Case</span>
+									<p class="value" style="margin: 4px 0 0">3</p>
+								</div>
+							</div>
+							<div
+								class="status-pill"
+								style="margin-top: 10px; text-align: left"
+							>
+								<span>Weighted APE</span>
+								<strong>91,421,649</strong>
+							</div>
+						</article>
+						<article class="mobile-card" style="padding: 18px">
+							<div
+								style="
+									display: flex;
+									justify-content: space-between;
+									align-items: center;
+								"
+							>
+								<span class="unit-card__tag">ASSEMBLE</span>
+								<button
+									class="icon-button"
+									style="width: 34px; height: 34px; box-shadow: none"
+								>
+									⌄
+								</button>
+							</div>
+							<div
+								style="
+									display: grid;
+									grid-template-columns: repeat(2, minmax(0, 1fr));
+									gap: 12px;
+									margin-top: 12px;
+								"
+							>
+								<div>
+									<span class="tag-label">Unit Name</span>
+									<p class="value" style="margin: 4px 0 0">SHERLY MARISKA</p>
+								</div>
+								<div>
+									<span class="tag-label">Unit Core</span>
+									<p class="value" style="margin: 4px 0 0">02364513</p>
+								</div>
+								<div>
+									<span class="tag-label">Unit Type</span>
+									<p class="value" style="margin: 4px 0 0">AA</p>
+								</div>
+								<div>
+									<span class="tag-label">Weighted Case</span>
+									<p class="value" style="margin: 4px 0 0">3</p>
+								</div>
+							</div>
+							<div
+								class="status-pill"
+								style="margin-top: 10px; text-align: left"
+							>
+								<span>Weighted APE</span>
+								<strong>91,421,649</strong>
+							</div>
+						</article>
+					</div>
+				</main>
+
+				<nav class="mobile-bottom-nav">
+					<div class="bottom-nav-grid">
+						<div class="bottom-item active">
+							<svg
+								width="28"
+								height="24"
+								viewBox="0 0 28 24"
+								fill="none"
+								xmlns="http://www.w3.org/2000/svg"
+							>
+								<path
+									d="M10.9415 23.2506V15.0445H16.4122V23.2506H23.2506V12.3092H27.3537L13.6768 0L0 12.3092H4.10305V23.2506H10.9415Z"
+									fill="#BE202F"
+								/>
+							</svg>
+
+							<span>Beranda</span>
+						</div>
+						<div class="bottom-item">
+							<svg
+								width="24"
+								height="20"
+								viewBox="0 0 24 20"
+								fill="none"
+								xmlns="http://www.w3.org/2000/svg"
+							>
+								<path
+									d="M20 1.75V16.5C19.9998 16.6249 20.0463 16.7455 20.1305 16.8378C20.2147 16.9301 20.3304 16.9876 20.4548 16.9989C20.5793 17.0102 20.7034 16.9745 20.8028 16.8988C20.9023 16.8231 20.9697 16.7129 20.992 16.59L21 16.5V3H22.25C22.6892 3.00002 23.1123 3.16517 23.4354 3.46268C23.7585 3.76019 23.9579 4.1683 23.994 4.606L24 4.75V16.75C24.0001 17.5801 23.6824 18.3788 23.1123 18.9822C22.5422 19.5856 21.7628 19.948 20.934 19.995L20.75 20H3.25C2.41986 20.0001 1.62117 19.6824 1.01777 19.1123C0.414367 18.5422 0.0519987 17.7628 0.00500011 16.934L0 16.75V1.75C1.64046e-05 1.31081 0.165171 0.887682 0.46268 0.564609C0.760189 0.241536 1.1683 0.0421391 1.606 0.00600004L1.75 0H18.25C18.6892 1.64046e-05 19.1123 0.165171 19.4354 0.46268C19.7585 0.760189 19.9579 1.1683 19.994 1.606L20 1.75ZM7.747 9.004H5.25C4.81081 9.00402 4.38768 9.16917 4.06461 9.46668C3.74154 9.76419 3.54214 10.1723 3.506 10.61L3.5 10.754V13.25C3.50002 13.6892 3.66517 14.1123 3.96268 14.4354C4.26019 14.7585 4.6683 14.9579 5.106 14.994L5.25 15H7.747C8.18635 15 8.60961 14.8347 8.93271 14.537C9.25581 14.2392 9.4551 13.8309 9.491 13.393L9.496 13.25V10.754C9.49623 10.3146 9.33119 9.89126 9.03366 9.56798C8.73613 9.24469 8.32787 9.04515 7.89 9.009L7.747 9.004ZM15.75 13.5H12.25L12.148 13.507C11.9685 13.5317 11.804 13.6206 11.6849 13.7571C11.5658 13.8937 11.5002 14.0688 11.5002 14.25C11.5002 14.4312 11.5658 14.6063 11.6849 14.7429C11.804 14.8794 11.9685 14.9683 12.148 14.993L12.25 15H15.75L15.852 14.993C16.0315 14.9683 16.196 14.8794 16.3151 14.7429C16.4342 14.6063 16.4998 14.4312 16.4998 14.25C16.4998 14.0688 16.4342 13.8937 16.3151 13.7571C16.196 13.6206 16.0315 13.5317 15.852 13.507L15.75 13.5ZM5.25 10.504H7.747C7.80319 10.504 7.85772 10.523 7.90181 10.5578C7.9459 10.5927 7.97696 10.6413 7.99 10.696L7.997 10.754V13.25C7.99691 13.3063 7.9778 13.361 7.94277 13.4051C7.90774 13.4492 7.85884 13.4802 7.804 13.493L7.747 13.5H5.25C5.19368 13.4999 5.13904 13.4808 5.09493 13.4458C5.05083 13.4107 5.01984 13.3618 5.007 13.307L5 13.25V10.754C4.99987 10.6975 5.01887 10.6426 5.05392 10.5983C5.08897 10.554 5.13799 10.5229 5.193 10.51L5.25 10.504ZM15.75 9.004H12.25L12.148 9.01C11.9677 9.03389 11.8023 9.12246 11.6824 9.25923C11.5626 9.396 11.4965 9.57165 11.4965 9.7535C11.4965 9.93535 11.5626 10.111 11.6824 10.2478C11.8023 10.3845 11.9677 10.4731 12.148 10.497L12.25 10.504H15.75L15.852 10.497C16.0323 10.4731 16.1977 10.3845 16.3176 10.2478C16.4374 10.111 16.5035 9.93535 16.5035 9.7535C16.5035 9.57165 16.4374 9.396 16.3176 9.25923C16.1977 9.12246 16.0323 9.03389 15.852 9.01L15.75 9.004ZM15.75 4.497H4.25L4.148 4.504C3.96849 4.5287 3.80399 4.61755 3.68491 4.75414C3.56583 4.89072 3.50023 5.0658 3.50023 5.247C3.50023 5.4282 3.56583 5.60328 3.68491 5.73986C3.80399 5.87645 3.96849 5.9653 4.148 5.99L4.25 5.997H15.75L15.852 5.99C16.0315 5.9653 16.196 5.87645 16.3151 5.73986C16.4342 5.60328 16.4998 5.4282 16.4998 5.247C16.4998 5.0658 16.4342 4.89072 16.3151 4.75414C16.196 4.61755 16.0315 4.5287 15.852 4.504L15.75 4.497Z"
+									fill="black"
+								/>
+							</svg>
+
+							<span>News</span>
+						</div>
+						<div class="bottom-item">
+							<div class="scan-fab -translate-y-12">
+								<svg
+									width="34"
+									height="34"
+									viewBox="0 0 34 34"
+									fill="none"
+									xmlns="http://www.w3.org/2000/svg"
+								>
+									<path
+										d="M8.25 5.10002C7.5737 5.10002 6.9251 5.36868 6.44688 5.8469C5.96866 6.32512 5.7 6.97372 5.7 7.65002V11.05C5.7 11.2755 5.61045 11.4917 5.45104 11.6511C5.29163 11.8105 5.07543 11.9 4.85 11.9C4.62457 11.9 4.40837 11.8105 4.24896 11.6511C4.08955 11.4917 4 11.2755 4 11.05V7.65002C4 6.52285 4.44777 5.44185 5.2448 4.64482C6.04183 3.84779 7.12283 3.40002 8.25 3.40002H11.65C11.8754 3.40002 12.0916 3.48958 12.251 3.64898C12.4104 3.80839 12.5 4.02459 12.5 4.25002C12.5 4.47546 12.4104 4.69166 12.251 4.85107C12.0916 5.01047 11.8754 5.10002 11.65 5.10002H8.25ZM8.25 28.9C7.5737 28.9 6.9251 28.6314 6.44688 28.1531C5.96866 27.6749 5.7 27.0263 5.7 26.35V22.95C5.7 22.7246 5.61045 22.5084 5.45104 22.349C5.29163 22.1896 5.07543 22.1 4.85 22.1C4.62457 22.1 4.40837 22.1896 4.24896 22.349C4.08955 22.5084 4 22.7246 4 22.95V26.35C4 27.4772 4.44777 28.5582 5.2448 29.3552C6.04183 30.1523 7.12283 30.6 8.25 30.6H11.65C11.8754 30.6 12.0916 30.5105 12.251 30.3511C12.4104 30.1917 12.5 29.9755 12.5 29.75C12.5 29.5246 12.4104 29.3084 12.251 29.149C12.0916 28.9896 11.8754 28.9 11.65 28.9H8.25ZM29.5 7.65002C29.5 6.97372 29.2313 6.32512 28.7531 5.8469C28.2749 5.36868 27.6263 5.10002 26.95 5.10002H23.55C23.3246 5.10002 23.1084 5.01047 22.949 4.85107C22.7896 4.69166 22.7 4.47546 22.7 4.25002C22.7 4.02459 22.7896 3.80839 22.949 3.64898C23.1084 3.48958 23.3246 3.40002 23.55 3.40002H26.95C28.0772 3.40002 29.1582 3.84779 29.9552 4.64482C30.7522 5.44185 31.2 6.52285 31.2 7.65002V11.05C31.2 11.2755 31.1104 11.4917 30.951 11.6511C30.7916 11.8105 30.5754 11.9 30.35 11.9C30.1246 11.9 29.9084 11.8105 29.749 11.6511C29.5896 11.4917 29.5 11.2755 29.5 11.05V7.65002ZM26.95 28.9C27.6263 28.9 28.2749 28.6314 28.7531 28.1531C29.2313 27.6749 29.5 27.0263 29.5 26.35V22.95C29.5 22.7246 29.5896 22.5084 29.749 22.349C29.9084 22.1896 30.1246 22.1 30.35 22.1C30.5754 22.1 30.7916 22.1896 30.951 22.349C31.1104 22.5084 31.2 22.7246 31.2 22.95V26.35C31.2 27.4772 30.7522 28.5582 29.9552 29.3552C29.1582 30.1523 28.0772 30.6 26.95 30.6H23.55C23.3246 30.6 23.1084 30.5105 22.949 30.3511C22.7896 30.1917 22.7 29.9755 22.7 29.75C22.7 29.5246 22.7896 29.3084 22.949 29.149C23.1084 28.9896 23.3246 28.9 23.55 28.9H26.95ZM12.5 8.50002C11.5983 8.50002 10.7335 8.85824 10.0958 9.49586C9.45821 10.1335 9.1 10.9983 9.1 11.9V13.6H26.1V11.9C26.1 10.9983 25.7418 10.1335 25.1042 9.49586C24.4665 8.85824 23.6017 8.50002 22.7 8.50002H12.5ZM9.1 22.1V15.3H26.1V22.1C26.1 23.0018 25.7418 23.8666 25.1042 24.5042C24.4665 25.1418 23.6017 25.5 22.7 25.5H12.5C11.5983 25.5 10.7335 25.1418 10.0958 24.5042C9.45821 23.8666 9.1 23.0018 9.1 22.1Z"
+										fill="#B20000"
+									/>
+								</svg>
+							</div>
+							<span class="-translate-y-7">Scan QR</span>
+						</div>
+						<div class="bottom-item">
+							<svg
+								width="27"
+								height="22"
+								viewBox="0 0 27 22"
+								fill="none"
+								xmlns="http://www.w3.org/2000/svg"
+							>
+								<path
+									d="M23.0598 0C23.0785 0.00281308 23.011 0.00528868 22.8718 0.00528868C21.8213 0.00528868 20.8415 1.13389 20.8415 2.67771C20.8415 3.45581 21.1088 4.15221 21.5011 4.63449L22.0808 5.34484L21.1694 5.48381C20.5702 5.57479 20.1671 5.84569 19.8288 6.29071C19.4905 6.73574 19.2418 7.36981 19.0769 8.11044C18.7826 9.43213 18.7597 11.0599 18.7577 12.5076H20.4849L20.5186 12.9982L20.9211 18.9953H24.6557L25.1114 12.9928L25.1486 12.5076H26.9645C26.9509 11.0795 26.8726 9.4732 26.5477 8.16135C26.3654 7.42512 26.1061 6.79116 25.7711 6.33989C25.436 5.88867 25.0504 5.61693 24.519 5.51886L23.627 5.35362L24.2105 4.66442C24.6207 4.17927 24.902 3.47516 24.902 2.67765C24.902 1.22948 24.0225 0.123044 23.0703 0.00174401L23.0596 5.62306e-05L23.0598 0ZM9.17143 0.189883C6.56683 0.19022 3.50577 0.492176 0 1.19725V2.2733C15.2087 0.155169 19.381 4.41968 12.8386 6.73732C6.18085 9.0958 0.893566 20.9297 21.8841 21.9613C22.1316 21.986 22.3863 22 22.6465 22C23.9108 22 25.0491 21.6933 25.8313 21.2352C26.6137 20.7772 27 20.2146 27 19.6652C27 19.1158 26.6137 18.5533 25.8314 18.0952C25.8183 18.0874 25.804 18.0799 25.7907 18.0722L25.6772 19.5615L25.6399 20.0485H19.9281L19.8962 19.5562L19.7101 16.7712C12.4357 16.9288 10.4461 11.1164 15.1651 9.43078C16.3219 9.0176 17.2696 8.53982 18.013 8.02256C18.0226 7.97631 18.0312 7.92944 18.0414 7.88359C18.2265 7.05238 18.5099 6.28025 18.983 5.65777C19.2637 5.28853 19.6208 4.97869 20.0453 4.75927C19.868 2.36552 16.1676 0.188814 9.17137 0.189883H9.17143Z"
+									fill="black"
+								/>
+							</svg>
+
+							<span>Milestone</span>
+						</div>
+						<div class="bottom-item">
+							<svg
+								width="29"
+								height="29"
+								viewBox="0 0 29 29"
+								fill="none"
+								xmlns="http://www.w3.org/2000/svg"
+							>
+								<path
+									d="M22.9583 20.5416V22.9583H8.45833V20.5416C8.45833 20.5416 8.45833 15.7083 15.7083 15.7083C22.9583 15.7083 22.9583 20.5416 22.9583 20.5416ZM19.3333 9.66663C19.3333 8.94967 19.1207 8.24881 18.7224 7.65269C18.3241 7.05656 17.7579 6.59193 17.0956 6.31756C16.4332 6.0432 15.7043 5.97141 15.0011 6.11128C14.298 6.25115 13.652 6.5964 13.1451 7.10337C12.6381 7.61033 12.2929 8.25624 12.153 8.95943C12.0131 9.66261 12.0849 10.3915 12.3593 11.0539C12.6336 11.7162 13.0983 12.2824 13.6944 12.6807C14.2905 13.079 14.9914 13.2916 15.7083 13.2916C16.6697 13.2916 17.5918 12.9097 18.2716 12.2299C18.9514 11.5501 19.3333 10.628 19.3333 9.66663ZM23.2 15.7808C23.8605 16.3902 24.393 17.125 24.7665 17.9424C25.1399 18.7598 25.3468 19.6434 25.375 20.5416V22.9583H29V20.5416C29 20.5416 29 16.3729 23.2 15.7808ZM21.75 6.04163C21.3849 6.04165 21.0221 6.09873 20.6746 6.21079C21.3815 7.22455 21.7606 8.43072 21.7606 9.66663C21.7606 10.9025 21.3815 12.1087 20.6746 13.1225C21.0221 13.2345 21.3849 13.2916 21.75 13.2916C22.7114 13.2916 23.6334 12.9097 24.3133 12.2299C24.9931 11.5501 25.375 10.628 25.375 9.66663C25.375 8.70522 24.9931 7.78318 24.3133 7.10337C23.6334 6.42355 22.7114 6.04163 21.75 6.04163ZM9.66667 12.0833H6.04167V8.45829H3.625V12.0833H0V14.5H3.625V18.125H6.04167V14.5H9.66667V12.0833Z"
+									fill="black"
+								/>
+							</svg>
+
+							<span>Invite</span>
+						</div>
+					</div>
+				</nav>
+			</div>
+		</div>
+
+		<script src="assets/js/main.js"></script>
+		<script>
+			const tbody = document.querySelector("#report-table tbody");
+			if (tbody) {
+				const rows = Array.from(
+					{ length: 16 },
+					(_, i) => `
         <tr>
-          <td>${i+1}</td>
+          <td>${i + 1}</td>
           <td>#ADFS45</td>
           <td>Alesha Simanjunta</td>
           <td>#ADFS45</td>
@@ -233,9 +649,10 @@
           <td><strong>3</strong><br><small>Weighted Case</small></td>
           <td><strong>91,421,649</strong><br><small>Weighted APE</small></td>
         </tr>
-      `).join('');
-      tbody.innerHTML = rows;
-    }
-  </script>
-</body>
+      `
+				).join("");
+				tbody.innerHTML = rows;
+			}
+		</script>
+	</body>
 </html>
